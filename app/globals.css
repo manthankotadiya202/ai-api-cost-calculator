@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+
+@theme {
+  --color-fog: #edf0f3;
+  --color-paper: #ffffff;
+  --color-ink: #17212b;
+  --color-slate: #5a6573;
+  --color-rule: #d5dbe2;
+  --color-cobalt: #2a44d4;
+  --color-cobalt-soft: #e4e8fb;
+  --color-mint: #0e8a5f;
+  --color-mint-soft: #ddf2e9;
+  --color-amber: #9a5b00;
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-fog);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Inline number inputs that sit inside the workload sentence. */
+.blank {
+  font: inherit;
+  color: var(--color-cobalt);
+  font-weight: 650;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  padding: 0 0.1em;
+  text-align: center;
+  font-feature-settings: "tnum" 1;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.blank::-webkit-outer-spin-button,
+.blank::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.blank:focus-visible {
+  outline: none;
+  background: var(--color-cobalt-soft);
+}
+
+.prose-page h2 {
+  font-size: 1.375rem;
+  font-weight: 650;
+  margin: 2rem 0 0.5rem;
+}
+.prose-page p,
+.prose-page li {
+  line-height: 1.65;
+  max-width: 68ch;
+  color: #2b3540;
+}
+.prose-page p + p {
+  margin-top: 0.75rem;
+}
+.prose-page ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+}
+.prose-page a {
+  color: var(--color-cobalt);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

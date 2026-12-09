@@ -1,0 +1,17 @@
+{
+  "providers": {
+    "openai": { "name": "OpenAI", "pricingUrl": "https://platform.openai.com/docs/pricing" },
+    "anthropic": { "name": "Anthropic", "pricingUrl": "https://docs.claude.com/en/docs/about-claude/pricing" },
+    "google": { "name": "Google Gemini", "pricingUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
+    "xai": { "name": "xAI", "pricingUrl": "https://docs.x.ai/docs/models" },
+    "deepseek": { "name": "DeepSeek", "pricingUrl": "https://api-docs.deepseek.com/quick_start/pricing" },
+    "mistral": { "name": "Mistral AI", "pricingUrl": "https://mistral.ai/pricing" },
+    "cohere": { "name": "Cohere", "pricingUrl": "https://cohere.com/pricing" },
+    "moonshot": { "name": "Moonshot AI (Kimi)", "pricingUrl": "https://platform.moonshot.ai/docs/pricing" },
+    "zai": { "name": "Z.ai (GLM)", "pricingUrl": "https://docs.z.ai/guides/overview/pricing" },
+    "minimax": { "name": "MiniMax", "pricingUrl": "https://www.minimax.io/platform_overview" }
+  },
+  "hide": [],
+  "rename": {},
+  "prices": {}
+}
