@@ -26,7 +26,7 @@ export function findModel(provider: string, model: string): Model | undefined {
 }
 
 export function modelHref(m: Pick<Model, "provider" | "model">): string {
-  return `/models/${m.provider}/${encodeURIComponent(m.model)}`;
+  return `/models/${m.provider}/${encodeURIComponent(m.model)}/`;
 }
 
 /** Price history for one model, newest first, built from the changelog. */

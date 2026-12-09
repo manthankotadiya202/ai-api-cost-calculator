@@ -2,7 +2,7 @@
 
 Compare what a workload costs on every major AI API: OpenAI, Anthropic, Google Gemini, xAI, DeepSeek, Mistral, Cohere, Moonshot, Z.ai and MiniMax. Prices per 1M tokens, cached input, batch and long-context tiers.
 
-Built with Next.js (static pages), TypeScript and Tailwind. Hosted on Vercel.
+Built with Next.js (static export), TypeScript and Tailwind. Hosted on Cloudflare Pages: `npm run build` writes plain HTML to `out/`.
 
 ## How prices stay current
 
@@ -17,7 +17,7 @@ You never type prices by hand. Every day:
    - a price that moved 3x or more
    - more than 20% of models disappearing (usually a broken source)
    - the two sources disagreeing
-5. You review and **merge**. Vercel redeploys automatically and the change appears on the site and on `/changes`.
+5. You review and **merge**. Cloudflare Pages rebuilds automatically and the change appears on the site and on `/changes`.
 
 If a source is down, the script keeps the existing data. It never wipes the site.
 
@@ -54,14 +54,30 @@ npm install
 npm run sync      # fetch the latest prices
 npm run dev       # http://localhost:3000
 npm test          # unit tests for the price maths and data cleanup
-npm run build     # production build
+npm run build     # static export to out/
+npm run preview   # serve out/ locally
 ```
 
-## Settings (Vercel → Project → Settings → Environment Variables)
+## Cloudflare Pages setup
+
+Workers & Pages → Create → Pages → Connect to Git → pick this repo, then:
+
+| Setting | Value |
+|---|---|
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Build output directory | `out` |
+| Environment variable | `NODE_VERSION` = `22` |
+
+Response headers are in `public/_headers`. Cloudflare serves `out/404.html` for unknown pages.
+
+## Settings (Cloudflare → your Pages project → Settings → Variables and Secrets)
+
+Set these for **Production**, then redeploy.
 
 | Name | Example | When |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://yourdomain.com` | After you buy the domain |
+| `NEXT_PUBLIC_SITE_URL` | `https://ai-api-cost-calculator.pages.dev` now, your domain later | Right away (used for sitemap and canonical links) |
 | `NEXT_PUBLIC_SITE_NAME` | `TokenTally` | Once you pick a brand name |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | a personal email | Before applying to AdSense |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | `ca-pub-123…` | After AdSense approval |

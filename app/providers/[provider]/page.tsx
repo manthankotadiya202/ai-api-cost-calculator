@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: `${name} API pricing: all models per 1M tokens`,
     description: `Input, cached input and output prices for every ${name} model, in US dollars per 1M tokens.`,
-    alternates: { canonical: `/providers/${provider}` },
+    alternates: { canonical: `/providers/${provider}/` },
   };
 }
 

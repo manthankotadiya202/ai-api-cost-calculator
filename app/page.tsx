@@ -74,7 +74,7 @@ export default function Home() {
           <p>
             Prices are pulled every day from public sources and cross-checked against a second source. Every change is
             reviewed by a person before it goes live, and each one is listed on the{" "}
-            <Link href="/changes">price changes</Link> page. Read more on <Link href="/about">how it works</Link>.
+            <Link href="/changes/">price changes</Link> page. Read more on <Link href="/about/">how it works</Link>.
           </p>
         </section>
       </article>

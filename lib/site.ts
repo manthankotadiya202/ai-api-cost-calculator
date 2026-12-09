@@ -1,5 +1,5 @@
 /**
- * Site-wide settings. Set these in Vercel → Project → Settings → Environment Variables.
+ * Site-wide settings. Set these in Cloudflare Pages → Settings → Variables and Secrets.
  * Nothing secret lives here: these values are public.
  */
 export const site = {

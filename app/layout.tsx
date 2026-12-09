@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 };
 
 const nav = [
-  { href: "/models", label: "All models" },
-  { href: "/changes", label: "Price changes" },
-  { href: "/about", label: "How it works" },
+  { href: "/models/", label: "All models" },
+  { href: "/changes/", label: "Price changes" },
+  { href: "/about/", label: "How it works" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -65,15 +65,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </p>
             </div>
             <ul className="space-y-1.5">
-              <li><Link href="/models" className="hover:text-ink">All models</Link></li>
-              <li><Link href="/providers" className="hover:text-ink">Providers</Link></li>
-              <li><Link href="/changes" className="hover:text-ink">Price changes</Link></li>
+              <li><Link href="/models/" className="hover:text-ink">All models</Link></li>
+              <li><Link href="/providers/" className="hover:text-ink">Providers</Link></li>
+              <li><Link href="/changes/" className="hover:text-ink">Price changes</Link></li>
             </ul>
             <ul className="space-y-1.5">
-              <li><Link href="/about" className="hover:text-ink">How it works</Link></li>
-              <li><Link href="/contact" className="hover:text-ink">Contact</Link></li>
-              <li><Link href="/privacy" className="hover:text-ink">Privacy policy</Link></li>
-              <li><Link href="/terms" className="hover:text-ink">Terms of use</Link></li>
+              <li><Link href="/about/" className="hover:text-ink">How it works</Link></li>
+              <li><Link href="/contact/" className="hover:text-ink">Contact</Link></li>
+              <li><Link href="/privacy/" className="hover:text-ink">Privacy policy</Link></li>
+              <li><Link href="/terms/" className="hover:text-ink">Terms of use</Link></li>
             </ul>
           </div>
         </footer>

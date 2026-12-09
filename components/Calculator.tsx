@@ -203,7 +203,7 @@ export function Calculator({ models, providers }: { models: Model[]; providers: 
             {shown.map(({ m, c }, i) => (
               <li key={m.id} className="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 px-4 py-3 sm:grid-cols-[17rem_1fr_14rem] sm:px-5">
                 <div className="min-w-0">
-                  <Link href={`/models/${m.provider}/${encodeURIComponent(m.model)}`} className="font-[600] hover:text-cobalt hover:underline">
+                  <Link href={`/models/${m.provider}/${encodeURIComponent(m.model)}/`} className="font-[600] hover:text-cobalt hover:underline">
                     {m.name}
                   </Link>
                   <p className="text-[0.8125rem] text-slate">

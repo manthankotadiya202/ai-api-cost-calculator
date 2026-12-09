@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "How it works: where our AI API prices come from",
   description: "How prices are collected, cross-checked and reviewed every day, and who runs this site.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "/about/" },
 };
 
 export default function AboutPage() {
@@ -53,7 +53,7 @@ export default function AboutPage() {
         anyone can see exactly how a number is calculated.
       </p>
       <p>
-        Found a wrong price? <Link href="/contact">Tell us</Link> and it will be checked the same day.
+        Found a wrong price? <Link href="/contact/">Tell us</Link> and it will be checked the same day.
       </p>
     </article>
   );

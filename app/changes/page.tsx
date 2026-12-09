@@ -7,7 +7,7 @@ import type { Change } from "@/lib/types";
 export const metadata: Metadata = {
   title: "AI API price changes log",
   description: "Every AI API price change we have recorded: increases, cuts, new models and retired models, by date.",
-  alternates: { canonical: "/changes" },
+  alternates: { canonical: "/changes/" },
 };
 
 const FIELD: Record<string, string> = {

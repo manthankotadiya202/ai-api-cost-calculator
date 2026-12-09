@@ -7,7 +7,7 @@ import { dateLabel } from "@/lib/format";
 export const metadata: Metadata = {
   title: "LLM API pricing table: every model, per 1M tokens",
   description: `Input, cached input and output prices for ${models.length} AI models from OpenAI, Anthropic, Google, xAI, DeepSeek, Mistral and more, in US dollars per 1M tokens.`,
-  alternates: { canonical: "/models" },
+  alternates: { canonical: "/models/" },
 };
 
 export default function ModelsPage() {
@@ -30,7 +30,7 @@ export default function ModelsPage() {
         <section key={g.slug} id={g.slug} className="mt-10 scroll-mt-6">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-[1.375rem] font-[650]">
-              <Link href={`/providers/${g.slug}`} className="hover:text-cobalt">
+              <Link href={`/providers/${g.slug}/`} className="hover:text-cobalt">
                 {g.info.name}
               </Link>
             </h2>

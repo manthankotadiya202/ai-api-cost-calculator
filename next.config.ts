@@ -1,18 +1,16 @@
 import type { NextConfig } from "next";
 
+/**
+ * Static export for Cloudflare Pages: `next build` writes plain HTML to `out/`.
+ * trailingSlash keeps model URLs with dots (e.g. /models/openai/gpt-4.1/) working
+ * as folders with an index.html instead of being mistaken for file extensions.
+ * Response headers live in public/_headers (Cloudflare's format), because
+ * next.config headers() is not supported in a static export.
+ */
 const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
   poweredByHeader: false,
-  async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-        ],
-      },
-    ];
-  },
 };
 
 export default nextConfig;

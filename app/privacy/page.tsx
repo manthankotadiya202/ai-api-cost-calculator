@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy policy",
   description: `How ${site.name} handles data, cookies and advertising.`,
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: "/privacy/" },
 };
 
 const UPDATED = "December 9, 2026";
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
 
       <h2>Hosting and server logs</h2>
       <p>
-        The site is hosted on Vercel. Like most web hosts, Vercel processes standard request data such as IP address, browser
+        The site is hosted on Cloudflare Pages. Like most web hosts, Cloudflare processes standard request data such as IP address, browser
         type and the page requested, in order to deliver the site and protect it from abuse.
       </p>
 
@@ -53,7 +53,7 @@ export default function PrivacyPage() {
       <h2>Your rights</h2>
       <p>
         Depending on where you live, you may have the right to access, correct or delete personal data held about you. Because
-        we do not collect personal data ourselves, most requests are best directed to Google (for advertising) or Vercel (for
+        we do not collect personal data ourselves, most requests are best directed to Google (for advertising) or Cloudflare (for
         hosting). You can still contact us using the details on the contact page.
       </p>
 

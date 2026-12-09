@@ -6,7 +6,7 @@ import { perM } from "@/lib/format";
 export const metadata: Metadata = {
   title: "AI API providers compared",
   description: "Cheapest and most expensive models from each AI API provider, with links to every model's pricing.",
-  alternates: { canonical: "/providers" },
+  alternates: { canonical: "/providers/" },
 };
 
 export default function ProvidersPage() {
@@ -21,7 +21,7 @@ export default function ProvidersPage() {
           return (
             <li key={p.slug} className="grid grid-cols-[1fr_auto] gap-4 px-5 py-4">
               <div>
-                <Link href={`/providers/${p.slug}`} className="text-[1.0625rem] font-[650] hover:text-cobalt hover:underline">
+                <Link href={`/providers/${p.slug}/`} className="text-[1.0625rem] font-[650] hover:text-cobalt hover:underline">
                   {p.info.name}
                 </Link>
                 <p className="text-[0.875rem] text-slate">{p.count} models</p>

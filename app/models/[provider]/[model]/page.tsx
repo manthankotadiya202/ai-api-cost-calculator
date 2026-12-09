@@ -84,16 +84,16 @@ export default async function ModelPage({ params }: { params: Promise<Params> })
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "All models", item: `${site.url}/models` },
-            { "@type": "ListItem", position: 2, name: p.name, item: `${site.url}/providers/${m.provider}` },
+            { "@type": "ListItem", position: 1, name: "All models", item: `${site.url}/models/` },
+            { "@type": "ListItem", position: 2, name: p.name, item: `${site.url}/providers/${m.provider}/` },
             { "@type": "ListItem", position: 3, name: m.name, item: `${site.url}${modelHref(m)}` },
           ],
         }}
       />
       <nav aria-label="Breadcrumb" className="text-[0.875rem] text-slate">
-        <Link href="/models" className="hover:text-ink">All models</Link>
+        <Link href="/models/" className="hover:text-ink">All models</Link>
         <span aria-hidden="true"> / </span>
-        <Link href={`/providers/${m.provider}`} className="hover:text-ink">{p.name}</Link>
+        <Link href={`/providers/${m.provider}/`} className="hover:text-ink">{p.name}</Link>
       </nav>
 
       <h1 className="mt-3 text-[2.25rem] font-[750] leading-tight tracking-[-0.02em] sm:text-[2.75rem]">{m.name} API pricing</h1>
