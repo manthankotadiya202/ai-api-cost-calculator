@@ -4,7 +4,7 @@
  */
 export const site = {
   name: process.env.NEXT_PUBLIC_SITE_NAME ?? "AI API Cost Calculator",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://ai-api-cost-calculator.manthankotadiya202.workers.dev").replace(/\/$/, ""),
   description:
     "Compare what OpenAI, Anthropic, Google Gemini, xAI, DeepSeek, Mistral and other AI APIs cost for your workload. Prices per 1M tokens, cached input, batch and long-context rates, checked daily.",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",

@@ -76,7 +76,7 @@ These are read at **build** time, so set them as build variables, then redeploy.
 
 | Name | Example | When |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://ai-api-cost-calculator.pages.dev` now, your domain later | Right away (used for sitemap and canonical links) |
+| `NEXT_PUBLIC_SITE_URL` | `https://yourdomain.com` | After you connect a custom domain (defaults to the workers.dev address) |
 | `NEXT_PUBLIC_SITE_NAME` | `TokenTally` | Once you pick a brand name |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | a personal email | Before applying to AdSense |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | `ca-pub-123…` | After AdSense approval |
