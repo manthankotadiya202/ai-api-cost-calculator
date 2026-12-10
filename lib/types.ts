@@ -78,6 +78,8 @@ export interface ProviderInfo {
 
 export interface Overrides {
   providers: Record<string, ProviderInfo>;
+  /** Well-known models highlighted as "Popular" in the calculator. */
+  featured?: string[];
   /** Model ids to leave out of the site. */
   hide: string[];
   /** Display-name corrections, keyed by model id. */

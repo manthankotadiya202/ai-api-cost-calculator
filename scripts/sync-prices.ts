@@ -77,11 +77,12 @@ async function main() {
 
   const prevModels = prev?.models ?? [];
   const changes = diffModels(prevModels, models);
-  const crossCheckChanged =
-    JSON.stringify(prevModels.map((m) => m.crossCheck ?? null)) !== JSON.stringify(models.map((m) => m.crossCheck ?? null));
+  // Any difference in the model data (prices, names from overrides, context sizes, cross-checks) is worth saving.
+  // Only price changes and added/removed models go into the public changelog.
+  const dataChanged = JSON.stringify(prevModels) !== JSON.stringify(models);
 
-  if (prev && changes.length === 0 && !crossCheckChanged) {
-    console.log("No price changes. Nothing to write.");
+  if (prev && !dataChanged) {
+    console.log("No changes. Nothing to write.");
     return;
   }
 

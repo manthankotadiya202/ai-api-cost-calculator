@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T21:48:01.399Z",
+  "updatedAt": "2026-12-10T13:58:44.524Z",
   "sources": [
     {
       "id": "litellm",
@@ -538,7 +538,7 @@
       "id": "cohere/command-r7b-12-2024",
       "provider": "cohere",
       "model": "command-r7b-12-2024",
-      "name": "Command R7B 12 2024",
+      "name": "Command R7B",
       "contextWindow": 128000,
       "maxOutput": 4096,
       "price": {

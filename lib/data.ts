@@ -9,6 +9,9 @@ const overrides = overridesJson as unknown as Overrides;
 
 export const models: Model[] = pricing.models;
 
+/** Ids of well-known models, shown with a "Popular" tag and as a quick filter. */
+export const featuredIds: string[] = (overrides.featured ?? []).filter((id) => models.some((m) => m.id === id));
+
 export function providerInfo(slug: string): ProviderInfo {
   return overrides.providers[slug] ?? { name: slug, pricingUrl: "" };
 }

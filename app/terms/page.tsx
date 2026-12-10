@@ -1,3 +1,4 @@
+import { SiteHeader, PageTitle } from "@/components/SiteHeader";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 
@@ -9,11 +10,13 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <article className="prose-page pt-10">
-      <h1 className="text-[2.25rem] font-[750] leading-tight tracking-[-0.02em]">Terms of use</h1>
-      <p className="mt-2 text-slate">Last updated December 9, 2026</p>
-
-      <h2>Estimates only</h2>
+    <>
+      <SiteHeader>
+        <PageTitle title="Terms of use" intro={<>Last updated December 9, 2026</>} />
+      </SiteHeader>
+      <main id="main" className="mx-auto max-w-6xl px-5 pt-10">
+        <article className="prose-page rounded-2xl border border-rule bg-paper p-6 sm:p-10">
+          <h2 className="first:mt-0">Estimates only</h2>
       <p>
         {site.name} gives estimates based on published prices. Providers change prices, offer discounts and bill in ways this
         site does not model. Always confirm prices on the provider&apos;s own pricing page and in your billing dashboard before
@@ -35,6 +38,8 @@ export default function TermsPage() {
 
       <h2>Changes</h2>
       <p>We may update these terms. The date above shows the latest change.</p>
-    </article>
+        </article>
+      </main>
+    </>
   );
 }

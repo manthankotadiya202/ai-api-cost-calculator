@@ -1,3 +1,4 @@
+import { SiteHeader, PageTitle } from "@/components/SiteHeader";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 
@@ -11,11 +12,13 @@ const UPDATED = "December 9, 2026";
 
 export default function PrivacyPage() {
   return (
-    <article className="prose-page pt-10">
-      <h1 className="text-[2.25rem] font-[750] leading-tight tracking-[-0.02em]">Privacy policy</h1>
-      <p className="mt-2 text-slate">Last updated {UPDATED}</p>
-
-      <h2>What you type stays in your browser</h2>
+    <>
+      <SiteHeader>
+        <PageTitle title="Privacy policy" intro={<>Last updated {UPDATED}</>} />
+      </SiteHeader>
+      <main id="main" className="mx-auto max-w-6xl px-5 pt-10">
+        <article className="prose-page rounded-2xl border border-rule bg-paper p-6 sm:p-10">
+          <h2 className="first:mt-0">What you type stays in your browser</h2>
       <p>
         The calculator runs entirely in your browser. Numbers you enter and any prompt text you paste into the token counter
         are not sent to our servers. Your workload numbers are added to the page address so you can share the link; nothing
@@ -59,6 +62,8 @@ export default function PrivacyPage() {
 
       <h2>Changes</h2>
       <p>We will update this page if these practices change, and show the date of the latest change above.</p>
-    </article>
+        </article>
+      </main>
+    </>
   );
 }

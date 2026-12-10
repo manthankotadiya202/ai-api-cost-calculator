@@ -1,17 +1,65 @@
 {
   "providers": {
-    "openai": { "name": "OpenAI", "pricingUrl": "https://platform.openai.com/docs/pricing" },
-    "anthropic": { "name": "Anthropic", "pricingUrl": "https://docs.claude.com/en/docs/about-claude/pricing" },
-    "google": { "name": "Google Gemini", "pricingUrl": "https://ai.google.dev/gemini-api/docs/pricing" },
-    "xai": { "name": "xAI", "pricingUrl": "https://docs.x.ai/docs/models" },
-    "deepseek": { "name": "DeepSeek", "pricingUrl": "https://api-docs.deepseek.com/quick_start/pricing" },
-    "mistral": { "name": "Mistral AI", "pricingUrl": "https://mistral.ai/pricing" },
-    "cohere": { "name": "Cohere", "pricingUrl": "https://cohere.com/pricing" },
-    "moonshot": { "name": "Moonshot AI (Kimi)", "pricingUrl": "https://platform.moonshot.ai/docs/pricing" },
-    "zai": { "name": "Z.ai (GLM)", "pricingUrl": "https://docs.z.ai/guides/overview/pricing" },
-    "minimax": { "name": "MiniMax", "pricingUrl": "https://www.minimax.io/platform_overview" }
+    "openai": {
+      "name": "OpenAI",
+      "pricingUrl": "https://platform.openai.com/docs/pricing"
+    },
+    "anthropic": {
+      "name": "Anthropic",
+      "pricingUrl": "https://docs.claude.com/en/docs/about-claude/pricing"
+    },
+    "google": {
+      "name": "Google Gemini",
+      "pricingUrl": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    "xai": {
+      "name": "xAI",
+      "pricingUrl": "https://docs.x.ai/docs/models"
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "pricingUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+    },
+    "mistral": {
+      "name": "Mistral AI",
+      "pricingUrl": "https://mistral.ai/pricing"
+    },
+    "cohere": {
+      "name": "Cohere",
+      "pricingUrl": "https://cohere.com/pricing"
+    },
+    "moonshot": {
+      "name": "Moonshot AI (Kimi)",
+      "pricingUrl": "https://platform.moonshot.ai/docs/pricing"
+    },
+    "zai": {
+      "name": "Z.ai (GLM)",
+      "pricingUrl": "https://docs.z.ai/guides/overview/pricing"
+    },
+    "minimax": {
+      "name": "MiniMax",
+      "pricingUrl": "https://www.minimax.io/platform_overview"
+    }
   },
+  "featured": [
+    "openai/gpt-6.2-sol",
+    "openai/gpt-6.2-astra",
+    "openai/gpt-5.4-mini",
+    "anthropic/claude-opus-5-5",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-haiku-5-5",
+    "google/gemini-pro-latest",
+    "google/gemini-3.8-flash",
+    "xai/grok-4.7",
+    "deepseek/deepseek-v4-pro",
+    "deepseek/deepseek-flash",
+    "mistral/mistral-large-4",
+    "moonshot/kimi-k3",
+    "zai/glm-5.3"
+  ],
   "hide": [],
-  "rename": {},
+  "rename": {
+    "cohere/command-r7b-12-2024": "Command R7B"
+  },
   "prices": {}
 }

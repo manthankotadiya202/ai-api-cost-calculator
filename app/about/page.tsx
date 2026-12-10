@@ -1,3 +1,4 @@
+import { SiteHeader, PageTitle } from "@/components/SiteHeader";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pricing } from "@/lib/data";
@@ -11,14 +12,18 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <article className="prose-page pt-10">
-      <h1 className="text-[2.25rem] font-[750] leading-tight tracking-[-0.02em]">How it works</h1>
-      <p className="mt-4">
+    <>
+      <SiteHeader>
+        <PageTitle title="How it works" />
+      </SiteHeader>
+      <main id="main" className="mx-auto max-w-6xl px-5 pt-10">
+        <article className="prose-page rounded-2xl border border-rule bg-paper p-6 sm:p-10">
+          <p className="mt-4">
         {site.name} answers one question: what will a given AI workload cost on each model? Provider pricing pages each use
         their own layout, units and fine print, so comparing them by hand is slow and easy to get wrong.
       </p>
 
-      <h2>Where the prices come from</h2>
+      <h2 className="first:mt-0">Where the prices come from</h2>
       <ul>
         {pricing.sources.map((s) => (
           <li key={s.id}>
@@ -55,6 +60,8 @@ export default function AboutPage() {
       <p>
         Found a wrong price? <Link href="/contact/">Tell us</Link> and it will be checked the same day.
       </p>
-    </article>
+        </article>
+      </main>
+    </>
   );
 }
