@@ -96,3 +96,28 @@ data/models.json        current prices (generated, reviewed via PR)
 data/changelog.json     every price change, powers /changes and price history
 data/overrides.json     your manual corrections
 ```
+
+## Blog (auto-published daily)
+
+`.github/workflows/blog.yml` runs every day at 11:23 UTC and calls `npm run blog` (`scripts/blog/run.ts`):
+
+| Post | When | How it's written |
+|---|---|---|
+| AI news digest | Daily, if 3+ fresh AI stories | Headlines and snippets from public RSS feeds → Cloudflare Workers AI writes short summaries in its own words with source links, plus an AI illustration |
+| Weekly price report | Mondays, if prices changed | Built from `data/changelog.json`; AI writes only the intro |
+| New model explainer | When a new model appears | Built from the price data; AI writes only the intro |
+
+Every post also gets a branded cover card (`scripts/blog/cover.ts`), used as its share image.
+
+**Safety checks before anything goes live:** the AI text must be valid, the right length, contain no links or HTML, and must not copy 10+ words in a row from a source. Then tests and a full site build must pass. If everything passes, the post is pushed to `main` and Cloudflare redeploys. If a check fails, the job opens a **"Blog posts need review"** pull request instead.
+
+**Setup (one time):** in GitHub → Settings → Secrets and variables → Actions, add:
+
+- `CF_ACCOUNT_ID`: your Cloudflare account ID
+- `CF_API_TOKEN`: a Cloudflare API token with **Workers AI: Read** and **Workers AI: Edit**
+
+Without these, the news digest is skipped; price reports and model explainers still run.
+
+**Pause the blog:** add a repository *variable* `BLOG_PAUSED` = `1`. **Write a post by hand:** add `content/blog/my-post.md` (copy the front matter from an existing post), run `npm run blog:covers`, commit.
+
+The same job also refreshes exchange rates in `data/fx.json` from the European Central Bank (via frankfurter.dev).

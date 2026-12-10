@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 const nav = [
   { href: "/models/", label: "All models" },
   { href: "/providers/", label: "Providers" },
+  { href: "/blog/", label: "Blog" },
   { href: "/changes/", label: "Price changes" },
   { href: "/about/", label: "How it works" },
 ];

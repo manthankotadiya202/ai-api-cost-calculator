@@ -2,10 +2,10 @@
 
 import { animate, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { usd } from "@/lib/format";
+import { money, type Currency } from "@/lib/money";
 
-/** A dollar amount that counts smoothly to its new value when inputs change. */
-export function AnimatedUsd({ value }: { value: number }) {
+/** A money amount (given in USD) that counts smoothly to its new value, shown in the chosen currency. */
+export function AnimatedUsd({ value, cur = "USD" }: { value: number; cur?: Currency }) {
   const reduce = useReducedMotion();
   const [shown, setShown] = useState(value);
   const from = useRef(value);
@@ -25,5 +25,5 @@ export function AnimatedUsd({ value }: { value: number }) {
     return () => controls.stop();
   }, [value, reduce]);
 
-  return <>{usd(shown)}</>;
+  return <>{money(shown, cur)}</>;
 }

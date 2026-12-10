@@ -4,16 +4,17 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import type { CostBreakdown } from "@/lib/cost";
-import { perM, tokens, usd } from "@/lib/format";
+import { perM, tokens } from "@/lib/format";
+import { money, type Currency } from "@/lib/money";
 import { providerColor } from "@/lib/providers";
 import type { Model } from "@/lib/types";
 
 type Item = { m: Model; c: CostBreakdown };
 
-const ROWS: { label: string; value: (i: Item) => number | undefined; fmt: (n: number | undefined) => string; best: "min" | "max" }[] = [
-  { label: "Monthly cost", value: (i) => i.c.perMonth, fmt: (n) => usd(n ?? 0), best: "min" },
-  { label: "Cost per request", value: (i) => i.c.perRequest, fmt: (n) => usd(n ?? 0), best: "min" },
-  { label: "Yearly cost", value: (i) => i.c.perMonth * 12, fmt: (n) => usd(n ?? 0), best: "min" },
+const rowsFor = (cur: Currency): { label: string; value: (i: Item) => number | undefined; fmt: (n: number | undefined) => string; best: "min" | "max" }[] => [
+  { label: "Monthly cost", value: (i) => i.c.perMonth, fmt: (n) => money(n ?? 0, cur), best: "min" },
+  { label: "Cost per request", value: (i) => i.c.perRequest, fmt: (n) => money(n ?? 0, cur), best: "min" },
+  { label: "Yearly cost", value: (i) => i.c.perMonth * 12, fmt: (n) => money(n ?? 0, cur), best: "min" },
   { label: "Input per 1M", value: (i) => i.m.price.input, fmt: perM, best: "min" },
   { label: "Cached input per 1M", value: (i) => i.m.price.cacheRead, fmt: perM, best: "min" },
   { label: "Output per 1M", value: (i) => i.m.price.output, fmt: perM, best: "min" },
@@ -31,11 +32,13 @@ const FEATS: [keyof Model["features"], string][] = [
 export function CompareTray({
   items,
   providerName,
+  cur,
   onRemove,
   onClear,
 }: {
   items: Item[];
   providerName: Map<string, string>;
+  cur: Currency;
   onRemove: (id: string) => void;
   onClear: () => void;
 }) {
@@ -138,7 +141,7 @@ export function CompareTray({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-rule">
-                    {ROWS.map((r) => {
+                    {rowsFor(cur).map((r) => {
                       const vals = items.map(r.value);
                       const defined = vals.filter((v): v is number => v !== undefined && v > 0);
                       const best = defined.length > 1 ? (r.best === "min" ? Math.min(...defined) : Math.max(...defined)) : undefined;

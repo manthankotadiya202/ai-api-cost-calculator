@@ -16,7 +16,11 @@ const FAQ = [
   },
   {
     q: "What is a token?",
-    a: "A token is a piece of text the model reads or writes. In English, one token is about 4 characters or three quarters of a word, so 1,000 tokens is roughly 750 words. Each provider splits text slightly differently.",
+    a: "A token is a piece of text the model reads or writes. In English, one token is about 4 characters or three quarters of a word, so a 100-word paragraph is about 130 tokens and a typed page of 500 words is about 670 tokens. Languages such as German, Hindi, Japanese or Arabic usually need more tokens for the same text, so budget 20–100% extra. Use the Words, Characters or Pages switch in the calculator if you don't want to think in tokens.",
+  },
+  {
+    q: "How can I lower my AI API bill?",
+    a: "Four things make the biggest difference: pick the smallest model that does the job well, keep prompts short and reuse the same opening text so it is served from the cache, cap the length of answers since output is the expensive part, and send work that can wait through the batch API at about half price.",
   },
   {
     q: "What is cached input and how much does it save?",

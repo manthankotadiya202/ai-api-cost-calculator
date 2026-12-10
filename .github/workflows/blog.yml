@@ -1,0 +1,77 @@
+name: Daily blog
+
+on:
+  schedule:
+    # 11:23 UTC daily (06:23 Toronto in winter), after the price sync.
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+    inputs:
+      force_report:
+        description: "Write the weekly price report even if today is not Monday"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: blog
+  cancel-in-progress: false
+
+jobs:
+  blog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Write today's posts
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          BLOG_PAUSED: ${{ vars.BLOG_PAUSED }}
+          FORCE_REPORT: ${{ inputs.force_report && '1' || '' }}
+        run: npm run blog
+
+      # Never publish anything that breaks the site.
+      - run: npm test
+      - run: npm run build
+
+      - name: Decide how to publish
+        id: decide
+        run: |
+          held=$(node -e "console.log(require('./.blog/summary.json').held.length)")
+          echo "held=$held" >> "$GITHUB_OUTPUT"
+          if [ -n "$(git status --porcelain content public data)" ]; then echo "changed=1" >> "$GITHUB_OUTPUT"; fi
+
+      # Every post passed its checks: publish straight to main (Cloudflare redeploys).
+      - name: Publish
+        if: steps.decide.outputs.changed == '1' && steps.decide.outputs.held == '0'
+        run: |
+          git config user.name "aicosttoken-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content public data
+          git commit -m "Blog: daily posts $(date -u +%F)"
+          git push
+
+      # Something failed a check: open a pull request for a human instead.
+      - name: Hold for review
+        if: steps.decide.outputs.changed == '1' && steps.decide.outputs.held != '0'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/blog-review
+          delete-branch: true
+          add-paths: |
+            content
+            public
+            data
+          commit-message: "Blog: posts held for review"
+          title: "Blog posts need review"
+          body-path: .blog/pr.md
+          labels: blog
