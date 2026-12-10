@@ -2,7 +2,7 @@
 
 Compare what a workload costs on every major AI API: OpenAI, Anthropic, Google Gemini, xAI, DeepSeek, Mistral, Cohere, Moonshot, Z.ai and MiniMax. Prices per 1M tokens, cached input, batch and long-context tiers.
 
-Built with Next.js (static export), TypeScript and Tailwind. Hosted on Cloudflare Pages: `npm run build` writes plain HTML to `out/`.
+Built with Next.js (static export), TypeScript and Tailwind. Hosted on Cloudflare (Workers static assets): `npm run build` writes plain HTML to `out/`.
 
 ## How prices stay current
 
@@ -17,7 +17,7 @@ You never type prices by hand. Every day:
    - a price that moved 3x or more
    - more than 20% of models disappearing (usually a broken source)
    - the two sources disagreeing
-5. You review and **merge**. Cloudflare Pages rebuilds automatically and the change appears on the site and on `/changes`.
+5. You review and **merge**. Cloudflare rebuilds automatically and the change appears on the site and on `/changes`.
 
 If a source is down, the script keeps the existing data. It never wipes the site.
 
@@ -60,20 +60,19 @@ npm run preview   # serve out/ locally
 
 ## Cloudflare Pages setup
 
-Workers & Pages → Create → Pages → Connect to Git → pick this repo, then:
+Workers & Pages → Create → Import a repository → pick this repo, then:
 
 | Setting | Value |
 |---|---|
-| Production branch | `main` |
 | Build command | `npm run build` |
-| Build output directory | `out` |
-| Environment variable | `NODE_VERSION` = `22` |
+| Deploy command | `npx wrangler deploy` |
+| Build variables (Advanced settings) | `NODE_VERSION` = `22`, `NEXT_PUBLIC_SITE_URL` = the site's address |
 
-Response headers are in `public/_headers`. Cloudflare serves `out/404.html` for unknown pages.
+`wrangler.jsonc` tells Cloudflare to serve the static files in `out/`. Unknown URLs get `out/404.html`. Response headers are in `public/_headers`.
 
-## Settings (Cloudflare → your Pages project → Settings → Variables and Secrets)
+## Settings (Cloudflare → your project → Settings → Build → Variables and secrets)
 
-Set these for **Production**, then redeploy.
+These are read at **build** time, so set them as build variables, then redeploy.
 
 | Name | Example | When |
 |---|---|---|

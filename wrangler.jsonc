@@ -1,0 +1,14 @@
+// Cloudflare Workers config: serves the static export in out/ (no server code runs).
+// Static asset requests are free and unlimited on Cloudflare.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ai-api-cost-calculator",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // Folder pages like /models/openai/gpt-4.1/index.html are served at /models/openai/gpt-4.1/
+    "html_handling": "auto-trailing-slash",
+    // Unknown URLs get out/404.html with a 404 status
+    "not_found_handling": "404-page"
+  }
+}
