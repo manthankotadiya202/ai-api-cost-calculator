@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "date": "2026-12-10",
+    "changes": [
+      {
+        "id": "google/gemini-omni-1.1-flash",
+        "type": "added"
+      }
+    ]
+  }
+]
