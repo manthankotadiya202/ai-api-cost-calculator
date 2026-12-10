@@ -57,6 +57,6 @@ One cent sounds like nothing, but AI apps make thousands of requests. At 1,000 e
 
 ## Estimate your own bill in two minutes
 
-You don't need to count tokens yourself. Open the [AI Cost Token calculator](/), switch the units to **Words** or **Pages**, and enter what a typical request looks like and how many you send a day. It prices the job on every major model at once, including caching and batch discounts, in your own currency.
+You don't need to count tokens yourself. Open the [AI Cost Per Token calculator](/), switch the units to **Words** or **Pages**, and enter what a typical request looks like and how many you send a day. It prices the job on every major model at once, including caching and batch discounts, in your own currency.
 
 > **Rule of thumb:** to guess a monthly bill, multiply the cost of one request by your requests per day, then by 30. If the answer surprises you, look at output length first. It is usually the biggest lever.

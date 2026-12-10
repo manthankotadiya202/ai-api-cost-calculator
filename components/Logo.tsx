@@ -1,4 +1,4 @@
-/** The AI Cost Token coin mark. Same drawing as app/icon.svg. */
+/** The AI Cost Per Token coin mark. Same drawing as app/icon.svg. */
 export function CoinMark({ size = 32, className = "" }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className={className}>

@@ -63,4 +63,4 @@ Now the choice matters. The gap between the cheapest and most expensive model on
 
 Start with a mid-priced model and test it on 50 real questions from your customers. Then try the next cheaper model on the same questions. If the answers are just as good, switch. Many teams also route only the hard questions to an expensive model and send everything else to a cheap one.
 
-You can repeat every number in this post, and try your own setup in any currency, in the [AI Cost Token calculator](/). Pick the **Chatbot for a small online shop** example to start.
+You can repeat every number in this post, and try your own setup in any currency, in the [AI Cost Per Token calculator](/). Pick the **Chatbot for a small online shop** example to start.

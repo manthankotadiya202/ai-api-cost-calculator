@@ -17,7 +17,7 @@ export const FEEDS: { url: string; publisher: string }[] = [
 
 async function fetchFeed(url: string, publisher: string): Promise<FeedItem[]> {
   try {
-    const res = await fetch(url, { headers: { "User-Agent": "AICostTokenBot/1.0 (+https://aicosttoken.com/about/)" }, signal: AbortSignal.timeout(20_000) });
+    const res = await fetch(url, { headers: { "User-Agent": "AICostPerTokenBot/1.0 (+https://aicostpertoken.com/about/)" }, signal: AbortSignal.timeout(20_000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return parseFeed(await res.text(), publisher);
   } catch (err) {
@@ -26,7 +26,7 @@ async function fetchFeed(url: string, publisher: string): Promise<FeedItem[]> {
   }
 }
 
-const SYSTEM = `You are the editor of AI Cost Token, a site that helps people understand what AI costs.
+const SYSTEM = `You are the editor of AI Cost Per Token, a site that helps people understand what AI costs.
 Write a short daily AI news digest for a general audience: business owners, students and developers.
 Rules:
 - Use ONLY facts stated in the headlines and snippets you are given. Do not add numbers, dates, names, quotes or claims that are not there. If a snippet is thin, keep that summary short and general.

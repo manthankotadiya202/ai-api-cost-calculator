@@ -46,4 +46,4 @@ Chatbots resend the entire conversation with every new message, so a 20-message 
 
 ## Measure before and after
 
-Every change above is easy to try in the [AI Cost Token calculator](/): set your workload once, then change the model, caching share, batch switch or answer length and watch the monthly total move. It also shows the cheapest model with the same features as the one you use today.
+Every change above is easy to try in the [AI Cost Per Token calculator](/): set your workload once, then change the model, caching share, batch switch or answer length and watch the monthly total move. It also shows the cheapest model with the same features as the one you use today.

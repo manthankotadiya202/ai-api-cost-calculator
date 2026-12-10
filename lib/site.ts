@@ -3,8 +3,8 @@
  * Nothing secret lives here: these values are public.
  */
 export const site = {
-  name: process.env.NEXT_PUBLIC_SITE_NAME || "AI Cost Token",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://aicosttoken.com").replace(/\/$/, ""),
+  name: process.env.NEXT_PUBLIC_SITE_NAME || "AI Cost Per Token",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://aicostpertoken.com").replace(/\/$/, ""),
   tagline: "Compare AI API costs per token",
   description:
     "Free AI API cost calculator. Compare token prices for OpenAI GPT, Anthropic Claude, Google Gemini, xAI Grok, DeepSeek, Mistral and more. See monthly cost for your workload with cached input, batch and long-context rates, updated daily.",

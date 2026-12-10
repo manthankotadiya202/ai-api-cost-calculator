@@ -1,4 +1,4 @@
-# AI Cost Token (aicosttoken.com)
+# AI Cost Per Token (aicostpertoken.com)
 
 Compare what a workload costs on every major AI API: OpenAI, Anthropic, Google Gemini, xAI, DeepSeek, Mistral, Cohere, Moonshot, Z.ai and MiniMax. Prices per 1M tokens, cached input, batch and long-context tiers.
 
@@ -76,8 +76,8 @@ These are read at **build** time, so set them as build variables, then redeploy.
 
 | Name | Example | When |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://aicosttoken.com` | Only to override the default domain |
-| `NEXT_PUBLIC_SITE_NAME` | `AI Cost Token` | Only to override the default name |
+| `NEXT_PUBLIC_SITE_URL` | `https://aicostpertoken.com` | Only to override the default domain |
+| `NEXT_PUBLIC_SITE_NAME` | `AI Cost Per Token` | Only to override the default name |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | a personal email | Before applying to AdSense |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | `ca-pub-123…` | After AdSense approval |
 | `NEXT_PUBLIC_ADSENSE_SLOT` | `1234567890` | After you create an ad unit |

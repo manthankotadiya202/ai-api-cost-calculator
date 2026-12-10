@@ -64,8 +64,8 @@ export function coverSvg(title: string, type: string, dateLabel: string): string
   <rect x="80" y="64" rx="18" width="${style.label.length * 14.5 + 40}" height="36" fill="${style.color}"/>
   <text x="100" y="89" font-size="20" font-weight="700" fill="${type === "guide" ? "#1B1F4B" : "#FFFFFF"}" letter-spacing="2">${style.label}</text>
   ${titleSvg}
-  <text x="80" y="560" font-size="26" font-weight="700" fill="#FFB020">aicosttoken.com</text>
-  <text x="330" y="560" font-size="24" fill="#FFFFFF" fill-opacity="0.7">${esc(dateLabel)}</text>
+  <text x="80" y="560" font-size="26" font-weight="700" fill="#FFB020">aicostpertoken.com</text>
+  <text x="372" y="560" font-size="24" fill="#FFFFFF" fill-opacity="0.7">${esc(dateLabel)}</text>
 </svg>`;
 }
 
