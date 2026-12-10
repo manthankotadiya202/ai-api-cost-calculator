@@ -9,3 +9,6 @@ next-env.d.ts
 !.env.example
 .DS_Store
 .blog/
+/public/data/
+.wrangler/
+.dev.vars

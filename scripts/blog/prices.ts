@@ -153,3 +153,129 @@ export async function modelExplainers(ctx: Ctx, explained: Set<string>, now: Dat
   }
   return out;
 }
+
+/** The month before `now`, as { key: "2026-12", label: "December 2026", from: "2026-12-01", to: "2026-12-31" }. */
+export function previousMonth(now: Date) {
+  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
+  const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0));
+  const key = slugDate(start).slice(0, 7);
+  const label = start.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+  return { key, label, from: slugDate(start), to: slugDate(end) };
+}
+
+/**
+ * Monthly "state of AI API prices" report, written on the 1st of each month about the month before.
+ * Unlike the weekly report it is written even in a quiet month: it is a snapshot people can cite.
+ */
+export async function monthlyReport(ctx: Ctx, now: Date, force: boolean): Promise<Generated | null> {
+  if (!force && now.getUTCDate() !== 1) return null;
+  const { key, label, from, to } = previousMonth(now);
+  const models = ctx.pricing.models;
+  if (models.length === 0) return null;
+  const byId = new Map(models.map((m) => [m.id, m]));
+  const changes = ctx.changelog.filter((e) => e.date >= from && e.date <= to).flatMap((e) => e.changes);
+  const priced = changes.filter((c) => c.type === "price") as Extract<(typeof changes)[number], { type: "price" }>[];
+  const cuts = priced.filter((c) => c.from !== null && c.to !== null && c.to < c.from);
+  const ups = priced.filter((c) => c.from !== null && c.to !== null && c.to > c.from);
+  const added = changes.filter((c) => c.type === "added").map((c) => byId.get(c.id)).filter((m): m is Model => Boolean(m));
+  const removed = changes.filter((c) => c.type === "removed");
+  const popular = ctx.featured.map((id) => byId.get(id)).filter((m): m is Model => Boolean(m));
+  const providers = [...new Set(models.map((m) => m.provider))];
+
+  // Blended price: a typical chat-style mix of 3 input tokens for every output token.
+  const blended = (m: Model) => (3 * m.price.input + m.price.output) / 4;
+  const paid = models.filter((m) => m.price.input > 0 || m.price.output > 0);
+  const cheapestPaid = [...paid].sort((a, b) => blended(a) - blended(b))[0];
+  const priciest = [...paid].sort((a, b) => blended(b) - blended(a))[0];
+  const reasoning = [...paid].filter((m) => m.features.reasoning).sort((a, b) => blended(a) - blended(b))[0];
+  const bigContext = [...paid].filter((m) => (m.contextWindow ?? 0) >= 1_000_000).sort((a, b) => blended(a) - blended(b))[0];
+
+  const pct = (c: { from: number | null; to: number | null }) => (c.from && c.to !== null ? Math.round(((c.to - c.from) / c.from) * 100) : 0);
+  const biggestCut = [...cuts].sort((a, b) => pct(a) - pct(b))[0];
+
+  const headline = [
+    cuts.length && `${cuts.length} price cut${cuts.length > 1 ? "s" : ""}`,
+    added.length && `${added.length} new model${added.length > 1 ? "s" : ""}`,
+    ups.length && `${ups.length} increase${ups.length > 1 ? "s" : ""}`,
+  ].filter(Boolean) as string[];
+  const title = `AI API prices in ${label}: ${headline.length ? headline.join(", ") : `${models.length} models compared`}`;
+  const facts = [
+    `Monthly AI API price report for ${label}.`,
+    `${models.length} models from ${providers.length} providers tracked.`,
+    `${cuts.length} price cuts, ${ups.length} price increases, ${added.length} new models and ${removed.length} retired models this month.`,
+    biggestCut ? `Biggest cut: ${byId.get(biggestCut.id)?.name ?? biggestCut.id}, ${pct(biggestCut)}%.` : "",
+    cheapestPaid ? `Cheapest paid model: ${cheapestPaid.name}.` : "",
+  ].join(" ");
+  const intro =
+    (await aiIntro(facts)) ??
+    `This is our monthly snapshot of AI API pricing for ${label}. We track ${models.length} models from ${providers.length} providers every day; here is what changed this month and what the cheapest options look like right now. All prices are in US dollars per 1 million tokens.`;
+
+  const row = (m: Model) => `| [${m.name}](${href(m)}) | ${ctx.providerName(m.provider)} | ${perM(m.price.input)} | ${perM(m.price.output)} |`;
+  const lines: string[] = [intro, "", `## ${label} at a glance`, ""];
+  lines.push(
+    `- **Models tracked:** ${models.length} from ${providers.length} providers`,
+    `- **Price cuts:** ${cuts.length}`,
+    `- **Price increases:** ${ups.length}`,
+    `- **New models:** ${added.length}`,
+    `- **Retired models:** ${removed.length}`,
+    "",
+  );
+
+  if (priced.length) {
+    lines.push("## Price changes this month", "", "| Model | Price | Before | After | Change |", "|---|---|---|---|---|");
+    for (const c of [...priced].sort((a, b) => pct(a) - pct(b))) {
+      const m = byId.get(c.id);
+      lines.push(`| ${m ? `[${m.name}](${href(m)})` : c.id} | ${FIELD[c.field] ?? c.field} | ${perM(c.from ?? undefined)} | ${perM(c.to ?? undefined)} | ${pct(c) > 0 ? "+" : ""}${pct(c)}% |`);
+    }
+    lines.push("");
+  } else {
+    lines.push("## Price changes this month", "", `No list prices changed in ${label}.`, "");
+  }
+
+  if (added.length) {
+    lines.push("## New models", "", "| Model | Provider | Input | Output |", "|---|---|---|---|", ...added.map(row), "");
+  }
+
+  lines.push("## Price records right now", "", "| Record | Model | Input | Output |", "|---|---|---|---|");
+  const rec = (label: string, m?: Model) => m && lines.push(`| ${label} | [${m.name}](${href(m)}) (${ctx.providerName(m.provider)}) | ${perM(m.price.input)} | ${perM(m.price.output)} |`);
+  rec("Cheapest paid model", cheapestPaid);
+  rec("Cheapest with reasoning", reasoning);
+  rec("Cheapest with a 1M+ token context", bigContext);
+  rec("Most expensive model", priciest);
+  lines.push("", "Rankings use a typical mix of 3 input tokens for every output token.", "");
+
+  if (popular.length) {
+    lines.push("## Popular models", "", "| Model | Provider | Input | Output |", "|---|---|---|---|", ...[...popular].sort((a, b) => blended(a) - blended(b)).map(row), "");
+  }
+
+  lines.push("## What everyday jobs cost on the cheapest popular model", "", "| Job | Cheapest popular model | Cost |", "|---|---|---|");
+  SCENARIOS.forEach((s, i) => {
+    const best = popular.map((m) => ({ m, v: scenarioCost(m, i) })).filter((x): x is { m: Model; v: number } => x.v !== null).sort((a, b) => a.v - b.v)[0];
+    if (best) lines.push(`| ${s.title} (${s.who}) | [${best.m.name}](${href(best.m)}) | ${usd(best.v)}${s.oneOff ? " total" : " a month"} |`);
+  });
+
+  lines.push("", "## Cheapest model from each provider", "", "| Provider | Cheapest model | Input | Output |", "|---|---|---|---|");
+  for (const p of providers.sort((a, b) => ctx.providerName(a).localeCompare(ctx.providerName(b)))) {
+    const m = paid.filter((x) => x.provider === p).sort((a, b) => blended(a) - blended(b))[0];
+    if (m) lines.push(`| ${ctx.providerName(p)} | [${m.name}](${href(m)}) | ${perM(m.price.input)} | ${perM(m.price.output)} |`);
+  }
+
+  lines.push(
+    "",
+    "## About this report",
+    "",
+    `Prices come from public price lists, cross-checked between two sources and reviewed before they go live. You are welcome to cite this report; please link to this page. See every change as it happens on the [price changes page](/changes/), or [price your own workload](/).`,
+  );
+
+  const slug = `ai-api-prices-${key}`;
+  const description = `Monthly AI API price report for ${label}: ${headline.join(", ") || "no list price changes"}, plus the cheapest models right now across ${providers.length} providers.`;
+  return {
+    slug,
+    type: "report",
+    title,
+    front: { title, description: description.slice(0, 195), date: slugDate(now), type: "report", cover: `/blog/${slug}-cover.png`, ai: aiAvailable, tags: ["Prices", "Monthly report"] },
+    body: lines.join("\n"),
+    image: null,
+    problems: [],
+  };
+}

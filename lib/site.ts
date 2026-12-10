@@ -22,5 +22,7 @@ export const site = {
   owner: process.env.NEXT_PUBLIC_OWNER_NAME || "Manthan Kotadiya",
   /** AdSense publisher id, e.g. ca-pub-1234567890123456. Ads stay off until this is set. */
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "",
+  /** Price-alert signup form. Set NEXT_PUBLIC_ALERTS=1 once email sending is set up (README → Price alerts). */
+  alertsEnabled: process.env.NEXT_PUBLIC_ALERTS === "1",
   githubRepo: "https://github.com/manthankotadiya202/ai-api-cost-calculator",
 };

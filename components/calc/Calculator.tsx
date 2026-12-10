@@ -13,6 +13,7 @@ import type { Model } from "@/lib/types";
 import { AnimatedUsd } from "./AnimatedUsd";
 import { CompareTray } from "./CompareTray";
 import { Scenarios } from "./Scenarios";
+import { ShareButton } from "./ShareButton";
 import { TokenCounter } from "./TokenCounter";
 import { YourModel } from "./YourModel";
 
@@ -246,6 +247,9 @@ export function Calculator({ models, providers, featured }: { models: Model[]; p
     if (u && UNITS.some((x) => x.id === u)) setUnit(u as Unit);
     const m = p.get("m");
     if (m && models.some((x) => x.id === m)) setMine(m);
+    const known = new Set(models.map((x) => x.id));
+    const cmp = (p.get("cmp") ?? "").split(",").filter((id, i, a) => known.has(id) && a.indexOf(id) === i).slice(0, 3);
+    if (cmp.length) setCompare(cmp);
     let c: string | null = p.get("cur");
     if (!isCurrency(c)) {
       try {
@@ -269,9 +273,11 @@ export function Calculator({ models, providers, featured }: { models: Model[]; p
     if (unit !== "tokens") p.set("u", unit);
     if (mine !== featured[0]) p.set("m", mine);
     if (cur !== "USD") p.set("cur", cur);
-    const qs = p.toString();
+    if (compare.length) p.set("cmp", compare.join(","));
+    // Keep commas readable in shared links; model ids never contain other reserved characters.
+    const qs = p.toString().replace(/%2C/g, ",").replace(/%2F/g, "/");
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
-  }, [w, unit, mine, cur, ready, featured]);
+  }, [w, unit, mine, cur, compare, ready, featured]);
 
   function chooseCurrency(c: Currency) {
     setCur(c);
@@ -479,9 +485,12 @@ export function Calculator({ models, providers, featured }: { models: Model[]; p
 
       {/* 2. Your model + quick answers */}
       <section ref={mineRef} aria-labelledby="mine-title" className="mt-8 scroll-mt-4">
-        <h2 id="mine-title" className="text-[1.25rem] font-[700]">
-          2. See your cost
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="mine-title" className="text-[1.25rem] font-[700]">
+            2. See your cost
+          </h2>
+          <ShareButton title="My AI API cost estimate" text={`What ${models.find((x) => x.id === mine)?.name ?? "this model"} would cost for my workload, compared with every other model:`} />
+        </div>
         <div className="mt-3 grid gap-4 lg:grid-cols-[1.7fr_1fr]">
           <YourModel
             all={models}

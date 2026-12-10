@@ -10,6 +10,10 @@ on:
         description: "Write the weekly price report even if today is not Monday"
         type: boolean
         default: false
+      force_monthly:
+        description: "Write the monthly price report (about last month) even if today is not the 1st"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,6 +41,7 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           BLOG_PAUSED: ${{ vars.BLOG_PAUSED }}
           FORCE_REPORT: ${{ inputs.force_report && '1' || '' }}
+          FORCE_MONTHLY: ${{ inputs.force_monthly && '1' || '' }}
         run: npm run blog
 
       # Never publish anything that breaks the site.

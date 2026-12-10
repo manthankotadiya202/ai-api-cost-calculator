@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Calculator } from "@/components/calc/Calculator";
 import { AdSlot } from "@/components/AdSlot";
+import { AlertSignup } from "@/components/AlertSignup";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
 import { CoinMark } from "@/components/Logo";
@@ -120,6 +121,8 @@ export default function Home() {
         <Calculator models={models} providers={providerOptions} featured={featuredIds} />
 
         <AdSlot />
+
+        <AlertSignup providers={providerOptions} />
 
         <section aria-labelledby="popular-title" className="mt-16">
           <h2 id="popular-title" className="text-[1.375rem] font-[700]">
