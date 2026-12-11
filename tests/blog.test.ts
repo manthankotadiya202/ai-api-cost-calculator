@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanSnippet, copiesPhrase, digestBody, extractJson, parseFeed, pickCandidates, validateDigest, type Digest, type FeedItem } from "../scripts/blog/lib";
+import { cleanSnippet, copiesPhrase, digestBody, extractJson, parseFeed, pickCandidates, repairDigest, validateDigest, type Digest, type FeedItem } from "../scripts/blog/lib";
 import { coverSvg, wrap } from "../scripts/blog/cover";
 
 const rss = `<?xml version="1.0"?><rss version="2.0"><channel>
@@ -91,5 +91,20 @@ describe("cover", () => {
   it("wraps long titles and escapes text", () => {
     expect(wrap("one two three four five six", 9, 2)).toEqual(["one two", "three…"]);
     expect(coverSvg("A & B <test>", "news", "Dec 1")).toContain("A &amp; B &lt;test&gt;");
+  });
+});
+
+describe("repairDigest", () => {
+  const cands: FeedItem[] = [0, 1, 2, 3].map((i) => ({ title: `Source title number ${i}`, url: `https://x.test/${i}`, publisher: "P", snippet: "", published: new Date(0) }));
+  const item = (id: number, headline: string) => ({ id, headline, summary: "word ".repeat(30).trim(), why: "This matters for anyone who pays for AI." });
+  const base: Digest = { title: "AI Updates", description: "Short", intro: "word ".repeat(30).trim(), image_prompt: "", items: [item(0, "Phones get a new AI helper"), item(1, "Transcription gets more accurate"), item(2, "Chip prices fall again this month"), item(3, "Bad")] };
+  it("rebuilds a short title and description and drops a broken story", () => {
+    const fixed = repairDigest(base, cands, "Dec 11")!;
+    expect(fixed.items.map((i) => i.id)).toEqual([0, 1, 2]);
+    expect(fixed.title).toBe("AI news, Dec 11: Phones get a new AI helper; Transcription gets more accurate");
+    expect(validateDigest(fixed, cands)).toEqual([]);
+  });
+  it("gives up with fewer than 3 good stories", () => {
+    expect(repairDigest({ ...base, items: [item(0, "Phones get a new AI helper"), item(3, "Bad")] }, cands, "Dec 11")).toBeNull();
   });
 });

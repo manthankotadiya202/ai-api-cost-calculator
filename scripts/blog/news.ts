@@ -1,6 +1,6 @@
 /** Daily AI news digest: public RSS feeds -> AI-written summary in our own words -> post + image. */
 import { aiAvailable, chat, image } from "./ai";
-import { digestBody, extractJson, humanDate, parseFeed, pickCandidates, slugDate, validateDigest, type Digest, type FeedItem } from "./lib";
+import { digestBody, extractJson, humanDate, parseFeed, pickCandidates, repairDigest, shortDate, slugDate, validateDigest, type Digest, type FeedItem } from "./lib";
 import type { Generated } from "./run";
 
 /** Public feeds. Only headlines, links and short snippets are used; we never copy articles. */
@@ -64,6 +64,15 @@ export async function newsDigest(used: Set<string>, now: Date): Promise<Generate
     digest = extractJson<Digest>(reply);
     problems = validateDigest(digest, candidates);
     if (problems.length === 0) break;
+  }
+  if (problems.length) {
+    const fixed = repairDigest(digest, candidates, shortDate(slugDate(now)));
+    const left = fixed ? validateDigest(fixed, candidates) : ["Fewer than 3 stories passed the checks."];
+    if (left.length === 0) {
+      console.log(`News digest repaired: ${problems.join(" ")}`);
+      digest = fixed;
+    }
+    problems = left;
   }
 
   const date = slugDate(now);
