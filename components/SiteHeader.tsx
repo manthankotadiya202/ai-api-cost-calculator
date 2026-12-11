@@ -6,6 +6,7 @@ const nav = [
   { href: "/models/", label: "All models" },
   { href: "/providers/", label: "Providers" },
   { href: "/compare/", label: "Compare" },
+  { href: "/token-counter/", label: "Token counter" },
   { href: "/blog/", label: "Blog" },
   { href: "/changes/", label: "Price changes" },
   { href: "/about/", label: "How it works" },

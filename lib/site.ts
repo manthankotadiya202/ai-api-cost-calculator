@@ -20,6 +20,13 @@ export const site = {
   ],
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   owner: process.env.NEXT_PUBLIC_OWNER_NAME || "Manthan Kotadiya",
+  ownerTitle: "Senior Full Stack Engineer",
+  ownerBio:
+    "Manthan builds production web platforms and has integrated payment and AI APIs, including billing, webhooks and refunds, for e-commerce and gift card systems. He started this site to make AI pricing as easy to compare as any other bill.",
+  ownerLinks: {
+    linkedin: "https://www.linkedin.com/in/manthankotadiya",
+    github: "https://github.com/manthankotadiya202",
+  },
   /** AdSense publisher id, e.g. ca-pub-1234567890123456. Ads stay off until this is set. */
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "",
   /** Price-alert signup form. Set NEXT_PUBLIC_ALERTS=1 once email sending is set up (README → Price alerts). */

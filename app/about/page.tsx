@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pricing } from "@/lib/data";
 import { site } from "@/lib/site";
+import { AuthorCard, ownerPerson } from "@/components/AuthorCard";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "How it works: where our AI API prices come from",
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", url: `${site.url}/about/`, mainEntity: ownerPerson }} />
       <SiteHeader>
         <PageTitle title="How it works" />
       </SiteHeader>
@@ -61,6 +64,9 @@ export default function AboutPage() {
         Found a wrong price? <Link href="/contact/">Tell us</Link> and it will be checked the same day.
       </p>
         </article>
+        <div className="mx-auto max-w-3xl">
+          <AuthorCard />
+        </div>
       </main>
     </>
   );

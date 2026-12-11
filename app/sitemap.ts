@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(pricing.updatedAt);
-  const fixed = ["", "/models/", "/providers/", "/compare/", "/changes/", "/blog/", "/about/", "/contact/", "/privacy/", "/terms/", ...(site.alertsEnabled ? ["/alerts/"] : [])];
+  const fixed = ["", "/models/", "/providers/", "/compare/", "/token-counter/", "/changes/", "/blog/", "/about/", "/contact/", "/privacy/", "/terms/", ...(site.alertsEnabled ? ["/alerts/"] : [])];
   return [
     ...fixed.map((p) => ({ url: `${site.url}${p}`, lastModified })),
     ...providers().map((p) => ({ url: `${site.url}/providers/${p.slug}/`, lastModified })),

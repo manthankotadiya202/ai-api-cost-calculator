@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
 import { JsonLd } from "@/components/JsonLd";
+import { AuthorCard, ownerPerson } from "@/components/AuthorCard";
+import { models } from "@/lib/data";
 import { PostCard } from "@/components/PostCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { allPosts, getPost, TYPE_CLASS, TYPE_LABEL } from "@/lib/blog";
@@ -54,7 +56,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           image: [`${site.url}${meta.cover}`],
           mainEntityOfPage: `${site.url}/blog/${slug}/`,
           author: { "@type": "Organization", name: site.name, url: site.url },
-          publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/icon-512.png` } },
+          publisher: { "@type": "Organization", name: site.name, founder: ownerPerson, logo: { "@type": "ImageObject", url: `${site.url}/icon-512.png` } },
         }}
       />
       <SiteHeader>
@@ -115,12 +117,13 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl bg-navy p-6 text-white sm:flex-row sm:items-center">
             <div>
               <p className="text-[1.125rem] font-[700]">What would this cost you?</p>
-              <p className="mt-1 text-white/75">Price your own AI workload on 178 models in seconds.</p>
+              <p className="mt-1 text-white/75">Price your own AI workload on {models.length} models in seconds.</p>
             </div>
             <Link href="/" className="shrink-0 rounded-xl bg-gold px-4 py-2.5 font-[700] text-ink hover:brightness-105">
               Open the calculator
             </Link>
           </div>
+          <AuthorCard variant={meta.ai ? "maintainer" : "author"} />
         </article>
 
         <AdSlot />

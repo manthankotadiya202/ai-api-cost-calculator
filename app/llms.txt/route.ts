@@ -31,6 +31,7 @@ export function GET() {
     `- [Cost calculator](${url("/")}): estimate monthly cost for any workload (tokens, words, characters or pages; 23 currencies) and compare every model side by side`,
     `- [All models](${url("/models/")}): every tracked model with input, output, cached and batch prices`,
     `- [Providers](${url("/providers/")}): models grouped by company`,
+    `- [Token counter](${url("/token-counter/")}): count tokens, words and characters in any text and see the cost on popular models`,
     `- [Head-to-head comparisons](${url("/compare/")}): ${pairs.length} pages comparing popular models on price and everyday job costs`,
     `- [Price changes](${url("/changes/")}): dated history of every price cut, increase, new model and retirement`,
     `- [Blog](${url("/blog/")}): daily AI news digests, weekly and monthly price reports`,
