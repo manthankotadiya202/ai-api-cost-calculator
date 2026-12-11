@@ -55,6 +55,8 @@ export function GET() {
     `- [changelog.json](${url("/data/changelog.json")}): every recorded price change by date`,
     `- [providers.json](${url("/data/providers.json")}): provider names and official pricing pages`,
     "",
+    `Embeddable live price cards for every model: ${url("/embed/<provider>/<model>/")} (use in an iframe; please link back to the model page).`,
+    "",
     "## Latest posts",
     "",
     ...posts.map((p) => `- [${p.title}](${url(`/blog/${p.slug}/`)}) (${p.date})`),

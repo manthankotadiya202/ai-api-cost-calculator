@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
+import { EmbedButton } from "@/components/EmbedButton";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
 import { compareHref, pairsWith } from "@/lib/compare";
@@ -166,6 +167,12 @@ export default async function ModelPage({ params }: { params: Promise<Params> })
               </a>
             )}
           </p>
+          <EmbedButton
+            embedUrl={`${site.url}/embed/${m.provider}/${encodeURIComponent(m.model)}/`}
+            pageUrl={`${site.url}${modelHref(m)}`}
+            name={m.name}
+            siteName={site.name}
+          />
         </section>
 
         <section aria-labelledby="examples" className="mt-10 grid gap-6 lg:grid-cols-[1.3fr_1fr]">

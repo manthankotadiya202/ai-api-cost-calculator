@@ -12,3 +12,4 @@ next-env.d.ts
 /public/data/
 .wrangler/
 .dev.vars
+/public/embed/

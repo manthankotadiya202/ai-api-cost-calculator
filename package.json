@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/public-data.mjs",
+    "prebuild": "node scripts/public-data.mjs && tsx scripts/embeds.ts",
     "build": "next build",
     "preview": "npx --yes serve@14 out",
     "typecheck": "tsc --noEmit",
