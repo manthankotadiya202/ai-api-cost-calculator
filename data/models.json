@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T22:52:00.114Z",
+  "updatedAt": "2026-12-11T23:36:17.844Z",
   "sources": [
     {
       "id": "litellm",
@@ -822,7 +822,7 @@
       "sourceKey": "deepseek-v4-pro",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.60347,
+        "input": 0.46151,
         "output": 1.5157,
         "match": false
       }
@@ -1313,33 +1313,6 @@
         "webSearch": true
       },
       "sourceKey": "gemini/gemini-flash-lite-latest"
-    },
-    {
-      "id": "google/gemini-omni-1.1-flash",
-      "provider": "google",
-      "model": "gemini-omni-1.1-flash",
-      "name": "Gemini Omni 1.1 Flash",
-      "contextWindow": 131072,
-      "maxOutput": 65536,
-      "price": {
-        "input": 1.5,
-        "output": 9
-      },
-      "features": {
-        "vision": true,
-        "functionCalling": false,
-        "reasoning": true,
-        "promptCaching": false,
-        "webSearch": false
-      },
-      "deprecationDate": "2026-12-10",
-      "sourceKey": "gemini/gemini-omni-1.1-flash",
-      "crossCheck": {
-        "source": "openrouter",
-        "input": 1.5,
-        "output": 9,
-        "match": true
-      }
     },
     {
       "id": "google/gemini-omni-1.2-flash",
@@ -2171,9 +2144,9 @@
       "sourceKey": "moonshot/kimi-k2.6",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.95,
-        "output": 4,
-        "match": true
+        "input": 0.65,
+        "output": 3.41,
+        "match": false
       }
     },
     {
@@ -2589,13 +2562,7 @@
         "webSearch": true
       },
       "deprecationDate": "2026-12-11",
-      "sourceKey": "gpt-5-pro",
-      "crossCheck": {
-        "source": "openrouter",
-        "input": 15,
-        "output": 120,
-        "match": true
-      }
+      "sourceKey": "gpt-5-pro"
     },
     {
       "id": "openai/gpt-5-search-api",
@@ -3098,9 +3065,9 @@
       "sourceKey": "gpt-5.6-sol",
       "crossCheck": {
         "source": "openrouter",
-        "input": 5.5,
-        "output": 33,
-        "match": false
+        "input": 5,
+        "output": 30,
+        "match": true
       }
     },
     {
@@ -3613,6 +3580,42 @@
       "sourceKey": "gpt-6.2-sol-healthcare"
     },
     {
+      "id": "openai/gpt-6.3-astra",
+      "provider": "openai",
+      "model": "gpt-6.3-astra",
+      "name": "GPT-6.3 astra",
+      "contextWindow": 922000,
+      "maxOutput": 128000,
+      "price": {
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.4,
+        "cacheWrite": 10,
+        "batchInput": 4,
+        "batchOutput": 20
+      },
+      "longContext": {
+        "threshold": 272000,
+        "input": 16,
+        "output": 60,
+        "cacheRead": 0.8
+      },
+      "features": {
+        "vision": true,
+        "functionCalling": true,
+        "reasoning": true,
+        "promptCaching": true,
+        "webSearch": true
+      },
+      "sourceKey": "gpt-6.3-astra",
+      "crossCheck": {
+        "source": "openrouter",
+        "input": 8,
+        "output": 40,
+        "match": true
+      }
+    },
+    {
       "id": "openai/gpt-daybreak-blue-latest",
       "provider": "openai",
       "model": "gpt-daybreak-blue-latest",
@@ -3728,13 +3731,7 @@
         "webSearch": true
       },
       "deprecationDate": "2026-12-11",
-      "sourceKey": "o3",
-      "crossCheck": {
-        "source": "openrouter",
-        "input": 2,
-        "output": 8,
-        "match": true
-      }
+      "sourceKey": "o3"
     },
     {
       "id": "openai/o3-pro",
@@ -3757,13 +3754,7 @@
         "webSearch": true
       },
       "deprecationDate": "2026-12-11",
-      "sourceKey": "o3-pro",
-      "crossCheck": {
-        "source": "openrouter",
-        "input": 20,
-        "output": 80,
-        "match": true
-      }
+      "sourceKey": "o3-pro"
     },
     {
       "id": "xai/grok-4.20",
