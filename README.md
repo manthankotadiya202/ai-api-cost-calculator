@@ -140,7 +140,7 @@ Every build copies the data to `/data/models.json`, `/data/changelog.json` and `
 
 **One-time setup:**
 
-1. **Database.** Cloudflare → Storage & databases → D1 → Create → name it `price-alerts`. Open it → Console, paste `worker/schema.sql`, run it. Copy the database ID into `wrangler.jsonc`:
+1. **Database.** Cloudflare → Storage & databases → D1 → Create → name it `price-alerts`. Open it → Console, paste `worker/schema.sql`, run it. Copy the database ID into `wrangler.jsonc` (already done for this site):
    `"d1_databases": [{ "binding": "DB", "database_name": "price-alerts", "database_id": "<id>" }]`
 2. **Email sending.** Create a free account at resend.com → Domains → add `aicostpertoken.com` and add the DNS records it shows in Cloudflare (Resend can do this automatically). Then API Keys → create one with **Sending access**.
 3. **Worker settings.** Cloudflare → Workers & Pages → ai-api-cost-calculator → Settings → Variables and secrets (runtime, not Build):

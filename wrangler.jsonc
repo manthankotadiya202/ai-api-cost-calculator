@@ -21,7 +21,7 @@
   "keep_vars": true,
   "vars": {
     "MAIL_FROM": "AI Cost Per Token <alerts@aicostpertoken.com>"
-  }
-  // After creating the D1 database (see README → Price alerts), add:
-  // "d1_databases": [{ "binding": "DB", "database_name": "price-alerts", "database_id": "<id>" }]
+  },
+  // Price-alert subscribers (schema in worker/schema.sql).
+  "d1_databases": [{ "binding": "DB", "database_name": "price-alerts", "database_id": "874e1b7c-cb24-4e00-99ba-78e46efd4cd1" }]
 }
