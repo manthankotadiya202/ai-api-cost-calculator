@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-11",
+    "changes": [
+      {
+        "id": "openai/gpt-6.3-astra",
+        "type": "added"
+      },
+      {
+        "id": "google/gemini-omni-1.1-flash",
+        "type": "removed"
+      }
+    ]
+  },
+  {
     "date": "2026-12-10",
     "changes": [
       {
