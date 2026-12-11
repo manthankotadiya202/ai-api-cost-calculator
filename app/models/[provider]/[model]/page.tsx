@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
+import { compareHref, pairsWith } from "@/lib/compare";
 import { costFor } from "@/lib/cost";
 import { findModel, historyFor, modelHref, models, pricing, providerInfo } from "@/lib/data";
 import { dateLabel, perM, tokens, usd } from "@/lib/format";
@@ -68,6 +69,7 @@ export default async function ModelPage({ params }: { params: Promise<Params> })
     .filter((x) => x.cost < ref)
     .sort((a, b) => b.cost - a.cost)
     .slice(0, 6);
+  const versus = pairsWith(m.id);
   const sameProvider = models.filter((o) => o.provider === m.provider && o.id !== m.id).sort((a, b) => a.price.input - b.price.input).slice(0, 8);
 
   const feats = [
@@ -202,6 +204,25 @@ export default async function ModelPage({ params }: { params: Promise<Params> })
         </section>
 
         <AdSlot />
+
+        {versus.length > 0 && (
+          <section aria-labelledby="versus" className="mt-10">
+            <h2 id="versus" className="text-[1.25rem] font-[700]">Compare {m.name} head to head</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {versus.map((p) => {
+                const o = p.a.id === m.id ? p.b : p.a;
+                return (
+                  <li key={p.slug}>
+                    <Link href={compareHref(p)} className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-paper px-3 py-1.5 text-[0.875rem] hover:border-blue">
+                      <span aria-hidden="true" className="size-2 rounded-full" style={{ background: providerColor(o.provider) }} />
+                      vs {o.name}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
 
         {alternatives.length > 0 && (
           <section aria-labelledby="alts" className="mt-10">
