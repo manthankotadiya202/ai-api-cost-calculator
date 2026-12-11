@@ -199,3 +199,43 @@ export const slugDate = (d: Date) => d.toISOString().slice(0, 10);
 export function humanDate(iso: string): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 }
+
+function clip(s: string, max: number): string {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), max / 2)).replace(/[,;:\s]+$/, "")}…`;
+}
+
+/**
+ * Fixes the problems a small model makes most often, instead of holding the whole post:
+ * drops individual stories that fail a check, and rebuilds a title or description of the wrong length
+ * from the remaining headlines. Returns null if fewer than 3 good stories are left.
+ */
+export function repairDigest(d: Digest | null, candidates: FeedItem[], dateLabel: string): Digest | null {
+  if (!d || !Array.isArray(d.items)) return null;
+  const seen = new Set<number>();
+  const items = d.items.filter((it) => {
+    if (seen.has(it.id)) return false;
+    seen.add(it.id);
+    const one: Digest = { ...d, title: "x".repeat(40), description: "x".repeat(120), intro: "word ".repeat(30), items: [it, ...d.items.filter((o) => o !== it).slice(0, 2)] };
+    return !validateDigest(one, candidates).some((p) => p.includes(`story ${it.id} `) || p.includes(`story ${it.id}.`) || p.includes(`id ${it.id} `) || p.includes(`Story ${it.id} `));
+  }).slice(0, 5);
+  if (items.length < 3) return null;
+  const heads = items.map((it) => it.headline.trim().replace(/[.!]+$/, ""));
+  const len = (s: unknown) => String(s ?? "").length;
+  const kept = new Set(items);
+  const changed = items.length !== d.items.length || d.items.some((it) => !kept.has(it));
+  let title = d.title;
+  if (len(title) < 20 || len(title) > 95) title = clip(`AI news, ${dateLabel}: ${heads.slice(0, 2).join("; ")}`, 95);
+  let description = d.description;
+  if (changed || len(description) < 70 || len(description) > 200) {
+    description = clip(`Today's AI news in plain English: ${heads.slice(0, 3).join("; ")}.`, 195);
+    if (description.length < 70) description = `${description} What it means for people who build with or pay for AI.`;
+  }
+  return { ...d, title, description, items };
+}
+
+/** "2026-12-11" → "Dec 11" */
+export function shortDate(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+}
