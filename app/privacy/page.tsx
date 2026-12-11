@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy/" },
 };
 
-const UPDATED = "December 9, 2026";
+const UPDATED = "December 10, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -53,11 +53,25 @@ export default function PrivacyPage() {
         from the privacy link shown by that tool.
       </p>
 
+      <h2>Price alert emails</h2>
+      <p>
+        If you sign up for price alerts, we store your email address, the providers you chose and the dates you signed up and
+        confirmed. The list is kept in a Cloudflare D1 database, and emails are sent through Resend. We use your address only to
+        send these alerts, never sell or share it, and send nothing until you confirm by clicking the link in our first email.
+        Every alert has a one-click unsubscribe link; unsubscribing deletes your address from our list.
+      </p>
+
+      <h2>Public price data</h2>
+      <p>
+        Our price data is published at <a href="/data/models.json">/data/models.json</a> and{" "}
+        <a href="/data/changelog.json">/data/changelog.json</a>. It contains no personal data.
+      </p>
+
       <h2>Your rights</h2>
       <p>
-        Depending on where you live, you may have the right to access, correct or delete personal data held about you. Because
-        we do not collect personal data ourselves, most requests are best directed to Google (for advertising) or Cloudflare (for
-        hosting). You can still contact us using the details on the contact page.
+        Depending on where you live, you may have the right to access, correct or delete personal data held about you. Apart from
+        price alert sign-ups, we do not collect personal data ourselves, so most requests are best directed to Google (for
+        advertising) or Cloudflare (for hosting). You can still contact us using the details on the contact page.
       </p>
 
       <h2>Changes</h2>

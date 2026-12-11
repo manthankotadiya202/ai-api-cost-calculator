@@ -1,14 +1,27 @@
-// Cloudflare Workers config: serves the static export in out/ (no server code runs).
-// Static asset requests are free and unlimited on Cloudflare.
+// Cloudflare Workers config. Static pages come straight from out/ (free and unlimited on Cloudflare);
+// only /api/* runs worker/index.ts, which powers price-change email alerts.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ai-api-cost-calculator",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
+    // Only API calls run the Worker; every other request is a plain static file.
+    "run_worker_first": ["/api/*"],
     // Folder pages like /models/openai/gpt-4.1/index.html are served at /models/openai/gpt-4.1/
     "html_handling": "auto-trailing-slash",
     // Unknown URLs get out/404.html with a 404 status
     "not_found_handling": "404-page"
+  },
+  // Daily price-alert emails, 14:07 UTC (9:07 Toronto in winter).
+  "triggers": { "crons": ["7 14 * * *"] },
+  // Keep variables added in the Cloudflare dashboard (like POSTAL_ADDRESS) when deploying.
+  "keep_vars": true,
+  "vars": {
+    "MAIL_FROM": "AI Cost Per Token <alerts@aicostpertoken.com>"
   }
+  // After creating the D1 database (see README → Price alerts), add:
+  // "d1_databases": [{ "binding": "DB", "database_name": "price-alerts", "database_id": "<id>" }]
 }

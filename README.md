@@ -81,6 +81,7 @@ These are read at **build** time, so set them as build variables, then redeploy.
 | `NEXT_PUBLIC_CONTACT_EMAIL` | a personal email | Before applying to AdSense |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | `ca-pub-123…` | After AdSense approval |
 | `NEXT_PUBLIC_ADSENSE_SLOT` | `1234567890` | After you create an ad unit |
+| `NEXT_PUBLIC_ALERTS` | `1` | After price alerts are set up (below). Shows the signup form |
 
 Ads, `ads.txt` and the AdSense script stay off until the AdSense values are set.
 
@@ -105,6 +106,7 @@ data/overrides.json     your manual corrections
 |---|---|---|
 | AI news digest | Daily, if 3+ fresh AI stories | Headlines and snippets from public RSS feeds → Cloudflare Workers AI writes short summaries in its own words with source links, plus an AI illustration |
 | Weekly price report | Mondays, if prices changed | Built from `data/changelog.json`; AI writes only the intro |
+| Monthly price report | 1st of each month, about the month before | Built from the price data (records, cheapest by provider, everyday job costs); AI writes only the intro. Written even in a quiet month |
 | New model explainer | When a new model appears | Built from the price data; AI writes only the intro |
 
 Every post also gets a branded cover card (`scripts/blog/cover.ts`), used as its share image.
@@ -118,6 +120,34 @@ Every post also gets a branded cover card (`scripts/blog/cover.ts`), used as its
 
 Without these, the news digest is skipped; price reports and model explainers still run.
 
+To write the monthly report now: Actions → Daily blog → Run workflow → tick **force_monthly**.
+
 **Pause the blog:** add a repository *variable* `BLOG_PAUSED` = `1`. **Write a post by hand:** add `content/blog/my-post.md` (copy the front matter from an existing post), run `npm run blog:covers`, commit.
 
 The same job also refreshes exchange rates in `data/fx.json` from the European Central Bank (via frankfurter.dev).
+
+## Sharing an estimate
+
+The calculator keeps the workload, chosen model, currency and compared models in the page address, so any setup is a link. The **Share this estimate** button copies it (or opens the share sheet on phones).
+
+## Public price data
+
+Every build copies the data to `/data/models.json`, `/data/changelog.json` and `/data/providers.json` (`scripts/public-data.mjs`, run by `npm run build`). Anyone can use them; the files allow cross-origin requests.
+
+## Price alerts (email)
+
+`worker/index.ts` is a small Cloudflare Worker that only handles `/api/*`; everything else is still served as static files. People sign up on the home page, `/changes/` or `/alerts/`, confirm by email (double opt-in), and get at most one email a day listing price changes for the providers they chose. Every email has a one-click unsubscribe. Until it's set up, the form is hidden and the API answers 503.
+
+**One-time setup:**
+
+1. **Database.** Cloudflare → Storage & databases → D1 → Create → name it `price-alerts`. Open it → Console, paste `worker/schema.sql`, run it. Copy the database ID into `wrangler.jsonc`:
+   `"d1_databases": [{ "binding": "DB", "database_name": "price-alerts", "database_id": "<id>" }]`
+2. **Email sending.** Create a free account at resend.com → Domains → add `aicostpertoken.com` and add the DNS records it shows in Cloudflare (Resend can do this automatically). Then API Keys → create one with **Sending access**.
+3. **Worker settings.** Cloudflare → Workers & Pages → ai-api-cost-calculator → Settings → Variables and secrets (runtime, not Build):
+   - `RESEND_API_KEY` (type **Secret**): the key from step 2
+   - `POSTAL_ADDRESS` (Text): a mailing address for the email footer. Anti-spam laws such as Canada's CASL and the US CAN-SPAM Act require one in every commercial email; a PO box works.
+4. **Show the form.** Settings → Build → Variables and secrets: `NEXT_PUBLIC_ALERTS` = `1`. Redeploy.
+
+Check it: `https://aicostpertoken.com/api/alerts/status` should say `{"enabled":true}`. Sign up with your own address and confirm.
+
+**How sending works:** a daily cron (14:07 UTC) compares the live `changelog.json` with the date it last emailed about. The first run only records today's date, so nobody gets emails about old history. Resend's free plan sends 100 emails a day and 3,000 a month; upgrade when the list outgrows that.

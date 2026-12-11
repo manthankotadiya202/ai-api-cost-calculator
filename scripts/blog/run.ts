@@ -5,7 +5,8 @@
  * A post whose AI text fails the safety checks is still written, but listed under "held":
  * the workflow then opens a pull request instead of publishing.
  *
- * Env: CF_ACCOUNT_ID, CF_API_TOKEN (Workers AI), BLOG_PAUSED=1 to stop, FORCE_REPORT=1 to force the weekly report.
+ * Env: CF_ACCOUNT_ID, CF_API_TOKEN (Workers AI), BLOG_PAUSED=1 to stop, FORCE_REPORT=1 to force the weekly report,
+ * FORCE_MONTHLY=1 to force the monthly report (about the previous month).
  */
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -14,7 +15,7 @@ import type { ChangelogEntry, Overrides, PricingData } from "../../lib/types";
 import { renderCover } from "./cover";
 import { humanDate, toMarkdown } from "./lib";
 import { newsDigest } from "./news";
-import { modelExplainers, weeklyReport } from "./prices";
+import { modelExplainers, monthlyReport, weeklyReport } from "./prices";
 
 export interface Generated {
   slug: string;
@@ -86,6 +87,7 @@ async function main() {
   const tasks: [string, () => Promise<Generated | Generated[] | null>][] = [
     ["news digest", () => newsDigest(new Set(state.usedUrls), now)],
     ["weekly report", () => weeklyReport(ctx, now, process.env.FORCE_REPORT === "1")],
+    ["monthly report", () => monthlyReport(ctx, now, process.env.FORCE_MONTHLY === "1")],
     ["model explainers", () => modelExplainers(ctx, new Set(state.explained), now)],
   ];
   for (const [name, task] of tasks) {

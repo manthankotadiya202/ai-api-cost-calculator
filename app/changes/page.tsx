@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader, PageTitle } from "@/components/SiteHeader";
-import { changelog, findModel, modelHref } from "@/lib/data";
+import { AlertSignup } from "@/components/AlertSignup";
+import { changelog, findModel, modelHref, providers } from "@/lib/data";
 import { dateLabel, perM } from "@/lib/format";
 import { providerColor } from "@/lib/providers";
 import type { Change } from "@/lib/types";
@@ -80,6 +81,9 @@ export default function ChangesPage() {
             ))}
           </ol>
         )}
+        <div className="mt-10">
+          <AlertSignup providers={providers().map((p) => ({ slug: p.slug, name: p.info.name }))} compact />
+        </div>
       </main>
     </>
   );
