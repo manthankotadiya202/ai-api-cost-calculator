@@ -5,7 +5,12 @@
     "https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil/",
     "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
     "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
-    "https://openai.com/index/investing-in-san-francisco-housing"
+    "https://openai.com/index/investing-in-san-francisco-housing",
+    "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+    "https://openai.com/business/customer-stories/mozilla-firefox-security",
+    "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/"
   ],
-  "explained": []
+  "explained": [
+    "google/gemini-omni-1.1-flash"
+  ]
 }
