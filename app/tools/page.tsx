@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageTitle, SiteHeader } from "@/components/SiteHeader";
+import { models } from "@/lib/data";
+
+export const metadata: Metadata = {
+  title: "Free AI Cost Tools: Calculators, Token Counter, Budget Planner",
+  description: "Free tools to plan and cut AI API costs: cost calculator, token counter, subscription vs API, budget planner, agent cost calculator and cheapest-model rankings.",
+  alternates: { canonical: "/tools/" },
+};
+
+const TOOLS = [
+  { href: "/", emoji: "🧮", title: "AI API cost calculator", text: `Monthly cost of any workload on ${models.length} models, side by side.` },
+  { href: "/token-counter/", emoji: "🔢", title: "Token counter", text: "Paste text to count tokens and see what it costs to send." },
+  { href: "/subscription-vs-api/", emoji: "⚖️", title: "Subscription vs API", text: "Is ChatGPT Plus, Claude Pro or Gemini cheaper than paying per token?" },
+  { href: "/budget/", emoji: "💰", title: "Budget planner", text: "How many chats, summaries or requests your monthly budget buys." },
+  { href: "/agent-cost/", emoji: "🤖", title: "Agent & chatbot cost", text: "The real cost of long chats and tool-using agents, with caching." },
+  { href: "/cheapest/", emoji: "🏷️", title: "Cheapest model for every job", text: "Rankings for chatbots, coding, documents, translation and more." },
+  { href: "/compare/", emoji: "🆚", title: "Head-to-head comparisons", text: "Two popular models compared on price and everyday jobs." },
+  { href: "/changes/", emoji: "📈", title: "Price changes", text: "Every price cut, increase and new model, by date." },
+];
+
+export default function ToolsPage() {
+  return (
+    <>
+      <SiteHeader>
+        <PageTitle title="Free AI cost tools" intro="Everything here is free, needs no sign-up and runs in your browser. Prices update daily." />
+      </SiteHeader>
+      <main id="main" className="mx-auto max-w-6xl px-5 pt-8">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {TOOLS.map((t) => (
+            <li key={t.href}>
+              <Link href={t.href} className="block h-full rounded-2xl border border-rule bg-paper p-5 transition-colors hover:border-blue">
+                <span aria-hidden="true" className="text-[1.75rem]">
+                  {t.emoji}
+                </span>
+                <h2 className="mt-2 text-[1.0625rem] font-[700]">{t.title}</h2>
+                <p className="mt-1 text-[0.9375rem] text-slate">{t.text}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </main>
+    </>
+  );
+}

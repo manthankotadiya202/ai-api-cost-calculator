@@ -66,7 +66,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <li><Link href="/models/" className="hover:text-white">All models</Link></li>
               <li><Link href="/providers/" className="hover:text-white">Providers</Link></li>
               <li><Link href="/compare/" className="hover:text-white">Compare models</Link></li>
+              <li><Link href="/tools/" className="hover:text-white">Free tools</Link></li>
               <li><Link href="/token-counter/" className="hover:text-white">Token counter</Link></li>
+              <li><Link href="/subscription-vs-api/" className="hover:text-white">Subscription vs API</Link></li>
+              <li><Link href="/budget/" className="hover:text-white">Budget planner</Link></li>
+              <li><Link href="/agent-cost/" className="hover:text-white">Agent cost calculator</Link></li>
+              <li><Link href="/cheapest/" className="hover:text-white">Cheapest models</Link></li>
               <li><Link href="/changes/" className="hover:text-white">Price changes</Link></li>
               <li><Link href="/blog/" className="hover:text-white">Blog</Link></li>
             </ul>

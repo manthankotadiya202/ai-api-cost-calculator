@@ -1,0 +1,50 @@
+{
+  "checked": "2026-12-14",
+  "note": "US list prices, billed monthly, before tax. Edit here when a plan price changes; the Subscription vs API page reads this file.",
+  "providers": [
+    {
+      "provider": "openai",
+      "app": "ChatGPT",
+      "defaultModel": "openai/gpt-6.2-sol",
+      "plans": [
+        { "name": "ChatGPT Go", "price": 8 },
+        { "name": "ChatGPT Plus", "price": 20 },
+        { "name": "ChatGPT Pro 100", "price": 100 },
+        { "name": "ChatGPT Pro 200", "price": 200 },
+        { "name": "ChatGPT Pro 500", "price": 500 }
+      ],
+      "sources": [
+        "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+        "https://help.openai.com/articles/9793128-about-chatgpt-pro-tiers"
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "app": "Claude",
+      "defaultModel": "anthropic/claude-sonnet-5-5",
+      "plans": [
+        { "name": "Claude Pro", "price": 20 },
+        { "name": "Claude Max 5x", "price": 100 },
+        { "name": "Claude Max 20x", "price": 200 }
+      ],
+      "sources": [
+        "https://support.claude.com/en/articles/11049744-how-much-does-the-max-plan-cost"
+      ]
+    },
+    {
+      "provider": "google",
+      "app": "Gemini",
+      "defaultModel": "google/gemini-pro-latest",
+      "plans": [
+        { "name": "Google AI Plus", "price": 7.99 },
+        { "name": "Google AI Pro", "price": 19.99 },
+        { "name": "Google AI Ultra 5x", "price": 99.99 },
+        { "name": "Google AI Ultra 20x", "price": 199.99 }
+      ],
+      "sources": [
+        "https://blog.google/products-and-platforms/products/google-one/google-ai-subscriptions/",
+        "https://9to5google.com/2026/04/11/google-ai-pro-ultra-features/"
+      ]
+    }
+  ]
+}

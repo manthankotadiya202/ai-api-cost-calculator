@@ -281,7 +281,7 @@ export default async function ModelPage({ params }: { params: Promise<Params> })
                     <li key={i}>
                       <span className="text-slate">{dateLabel(date)}:</span>{" "}
                       {change.type === "price"
-                        ? `${change.field} changed from ${perM(change.from ?? undefined)} to ${perM(change.to ?? undefined)}`
+                        ? `${({ input: "Input", output: "Output", cacheRead: "Cached input", cacheWrite: "Cache write", batchInput: "Batch input", batchOutput: "Batch output" } as Record<string, string>)[change.field] ?? change.field} price changed from ${perM(change.from ?? undefined)} to ${perM(change.to ?? undefined)} per 1M tokens${change.from && change.to !== null ? ` (${change.to > change.from ? "+" : ""}${Math.round(((change.to - change.from) / change.from) * 100)}%)` : ""}`
                         : change.type === "added"
                           ? "added to the tracker"
                           : "removed by the provider"}
