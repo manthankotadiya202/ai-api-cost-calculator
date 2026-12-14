@@ -12,6 +12,21 @@ export const models: Model[] = pricing.models;
 /** Ids of well-known models, shown with a "Popular" tag and as a quick filter. */
 export const featuredIds: string[] = (overrides.featured ?? []).filter((id) => models.some((m) => m.id === id));
 
+/**
+ * Model ids that look like snapshots, betas or near-copies of another model's page.
+ * Google files these as "Crawled - currently not indexed" and they dilute the main pages,
+ * so they stay reachable for visitors but are kept out of search and the sitemap.
+ */
+const VARIANT = /(beta|experimental|preview|-\d{4}$|-\d{4}-\d{2}-\d{2}$|-0\d{3}-|-\d{4}-|-healthcare$|-law$)/;
+
+/** Whether a model's page should be indexed by search engines. Popular models always are. */
+export function isIndexable(m: Model): boolean {
+  if (featuredIds.includes(m.id)) return true;
+  if ((overrides.noindex ?? []).includes(m.id)) return false;
+  if (m.deprecationDate) return false;
+  return !VARIANT.test(m.model);
+}
+
 export function providerInfo(slug: string): ProviderInfo {
   return overrides.providers[slug] ?? { name: slug, pricingUrl: "" };
 }

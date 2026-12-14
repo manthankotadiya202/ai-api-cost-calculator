@@ -58,6 +58,10 @@
     "zai/glm-5.3"
   ],
   "hide": [],
+  "noindex": [
+    "openai/daybreak-blue-latest",
+    "openai/daybreak-red-latest"
+  ],
   "rename": {
     "cohere/command-r7b-12-2024": "Command R7B"
   },

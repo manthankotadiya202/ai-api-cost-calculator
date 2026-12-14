@@ -82,6 +82,8 @@ export interface Overrides {
   featured?: string[];
   /** Model ids to leave out of the site. */
   hide: string[];
+  /** Model ids whose pages stay on the site but are kept out of search results and the sitemap. */
+  noindex?: string[];
   /** Display-name corrections, keyed by model id. */
   rename: Record<string, string>;
   /** Manual price corrections, keyed by model id. Win over every source. Use null to remove a price a source added. */

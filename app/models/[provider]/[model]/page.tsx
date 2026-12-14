@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
 import { compareHref, pairsWith } from "@/lib/compare";
 import { costFor } from "@/lib/cost";
-import { findModel, historyFor, modelHref, models, pricing, providerInfo } from "@/lib/data";
+import { findModel, historyFor, isIndexable, modelHref, models, pricing, providerInfo } from "@/lib/data";
 import { dateLabel, perM, tokens, usd } from "@/lib/format";
 import { providerColor } from "@/lib/providers";
 import { site } from "@/lib/site";
@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     description: `${m.name} by ${p} costs ${perM(m.price.input)} per 1M input tokens and ${perM(m.price.output)} per 1M output tokens. See cached, batch and long-context rates, real cost examples and cheaper alternatives.`,
     alternates: { canonical: modelHref(m) },
     openGraph: { title: `${m.name} API pricing`, url: modelHref(m) },
+    ...(isIndexable(m) ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
