@@ -7,6 +7,18 @@ import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
 import { compareHref, pairsWith } from "@/lib/compare";
 import { costFor } from "@/lib/cost";
+import {
+  batchDiscount,
+  cacheDiscount,
+  cacheSavingPer10k,
+  contextPages,
+  lastChange,
+  outputShare,
+  pricePosition,
+  providerRank,
+  repliesFor,
+  taskRanks,
+} from "@/lib/insights";
 import { findModel, historyFor, isIndexable, modelHref, models, pricing, providerInfo } from "@/lib/data";
 import { dateLabel, perM, tokens, usd } from "@/lib/format";
 import { providerColor } from "@/lib/providers";
@@ -83,6 +95,19 @@ export default async function ModelPage({ params }: { params: Promise<Params> })
   ].filter(Boolean) as string[];
   const featText = feats.length > 1 ? `${feats.slice(0, -1).join(", ")} and ${feats[feats.length - 1]}` : feats[0];
 
+  const pos = pricePosition(m);
+  const rank = providerRank(m);
+  const outShare = Math.round(outputShare(m) * 100);
+  const ratio = pr.input > 0 ? pr.output / pr.input : 0;
+  const cacheOff = cacheDiscount(m);
+  const cacheSave = cacheSavingPer10k(m);
+  const batchOff = batchDiscount(m);
+  const pages = contextPages(m);
+  const tenDollars = repliesFor(m, 10);
+  const ranks = taskRanks(m);
+  const changed = lastChange(m);
+  const paidModel = pr.input > 0 || pr.output > 0;
+
   const millionWords = Math.round((1_000_000 * 0.75) / 1000);
   const qa = [
     {
@@ -93,6 +118,14 @@ export default async function ModelPage({ params }: { params: Promise<Params> })
       q: `How many words is 1 million tokens on ${m.name}?`,
       a: `About ${millionWords},000 English words. One token is roughly three quarters of a word, though ${p.name} models may split text slightly differently.`,
     },
+    ...(paidModel && isIndexable(m)
+      ? [
+          {
+            q: `Is ${m.name} expensive?`,
+            a: `${m.name} is a ${pos.tier} model. For a typical chat reply it ${pos.cheaperThanPct >= 100 ? `is the cheapest of the ${pos.poolSize} models we track` : `is cheaper than ${pos.cheaperThanPct}% of the ${pos.poolSize} models we track`}${tenDollars ? `, and $10 buys about ${tenDollars.toLocaleString("en-US")} replies` : ""}.`,
+          },
+        ]
+      : []),
     ...(pr.batchInput !== undefined
       ? [{ q: `Does ${m.name} have batch pricing?`, a: `Yes. Through the batch API, input costs ${perM(pr.batchInput)} and output ${perM(pr.batchOutput)} per 1 million tokens, with results returned within about 24 hours.` }]
       : []),
@@ -210,6 +243,85 @@ export default async function ModelPage({ params }: { params: Promise<Params> })
             </Link>
           </div>
         </section>
+
+        {paidModel && (
+          <section aria-labelledby="meaning" className="mt-10 max-w-[75ch]">
+            <h2 id="meaning" className="text-[1.25rem] font-[700]">What {m.name}&rsquo;s pricing means in practice</h2>
+            <div className="mt-3 space-y-3 leading-relaxed text-slate [&_strong]:text-ink">
+              {isIndexable(m) && (
+                <p>
+                  <strong>A {pos.tier} model.</strong> For a typical chat reply, {m.name}{" "}
+                  {pos.cheaperThanPct >= 100
+                    ? `is the cheapest of the ${pos.poolSize} models we track`
+                    : pos.cheaperThanPct <= 0
+                      ? `is the most expensive of the ${pos.poolSize} models we track`
+                      : `is cheaper than ${pos.cheaperThanPct}% of the other ${pos.poolSize - 1} models we track`}
+                  {tenDollars ? <>, so $10 buys about {tenDollars.toLocaleString("en-US")} replies</> : null}.
+                  {rank.of > 1 &&
+                    (rank.rank === 1 ? (
+                      <> It is the cheapest of {rank.of} {p.name} models on this site.</>
+                    ) : rank.rank === rank.of ? (
+                      <>
+                        {" "}It is the most expensive of {rank.of} {p.name} models; the cheapest is{" "}
+                        <Link href={modelHref(rank.cheapest)} className="font-[600] text-blue hover:underline">{rank.cheapest.name}</Link>.
+                      </>
+                    ) : (
+                      <>
+                        {" "}It ranks {rank.rank} of {rank.of} {p.name} models by price, between{" "}
+                        <Link href={modelHref(rank.cheapest)} className="font-[600] text-blue hover:underline">{rank.cheapest.name}</Link> and{" "}
+                        <Link href={modelHref(rank.priciest)} className="font-[600] text-blue hover:underline">{rank.priciest.name}</Link>.
+                      </>
+                    ))}
+                </p>
+              )}
+              {ratio > 0 && (
+                <p>
+                  <strong>
+                    {ratio < 0.95
+                      ? "Output is cheaper than input."
+                      : ratio < 1.05
+                        ? "Output and input cost the same."
+                        : `Output costs ${ratio >= 10 ? Math.round(ratio) : +ratio.toFixed(1)}× input.`}
+                  </strong>{" "}
+                  In a chat reply with 1,500 tokens in and 400 out, the reply makes up {outShare}% of the cost.{" "}
+                  {outShare >= 50
+                    ? "Asking for shorter answers is the quickest way to cut the bill."
+                    : "Most of the bill is the prompt, so trimming instructions and context saves the most."}
+                </p>
+              )}
+              <p>
+                <strong>{cacheOff !== null ? `Caching takes ${cacheOff}% off repeated input.` : "No prompt-caching price."}</strong>{" "}
+                {cacheOff !== null && cacheSave !== null
+                  ? `An app that sends the same 2,000-token system prompt every time saves about ${usd(cacheSave)} per 10,000 requests by caching it.`
+                  : `Instructions and documents you resend are billed at the full input rate every time, which adds up for chatbots and agents.`}
+                {batchOff !== null && ` The batch API cuts a typical request by ${batchOff}%, worth it for jobs that can wait up to a day.`}
+              </p>
+              {pages && (
+                <p>
+                  <strong>About {pages.toLocaleString("en-US")} pages per prompt.</strong> The {tokens(m.contextWindow)}-token context window holds roughly that
+                  much text at once{m.longContext ? `, but prompts over ${tokens(m.longContext.threshold)} tokens are billed at the higher long-prompt rate` : ""}.
+                </p>
+              )}
+              {ranks.length > 0 && (
+                <p>
+                  <strong>Where it ranks.</strong> On our cheapest-model lists, {m.name} is{" "}
+                  {ranks.map(({ task, rank: r }, i) => (
+                    <span key={task.slug}>
+                      {i > 0 && (i === ranks.length - 1 ? " and " : ", ")}#{r} for{" "}
+                      <Link href={`/cheapest/${task.slug}/`} className="font-[600] text-blue hover:underline">{task.short}</Link>
+                    </span>
+                  ))}
+                  .
+                </p>
+              )}
+              {changed && (
+                <p>
+                  <strong>Latest change:</strong> {changed.text} on {dateLabel(changed.date)}.
+                </p>
+              )}
+            </div>
+          </section>
+        )}
 
         <AdSlot />
 

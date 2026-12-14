@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
 import { blended, compareHref, findPair, pairs, pairsWith, pctCheaper, scenarioCosts, type Pair } from "@/lib/compare";
 import { modelHref, pricing, providerInfo } from "@/lib/data";
+import { batchDiscount, breakEvenReplyRatio, chatMonthly, lastChange, pricePosition } from "@/lib/insights";
 import { dateLabel, perM, tokens, usd } from "@/lib/format";
 import { providerColor } from "@/lib/providers";
 import { site } from "@/lib/site";
@@ -102,6 +103,33 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
     const other = side === "a" ? r.nb : r.na;
     return r.better === "low" ? mine < other : mine > other;
   };
+
+  const ma = chatMonthly(a);
+  const mb = chatMonthly(b);
+  const gap = Math.abs(ma.plain - mb.plain);
+  const cheaperChat = ma.plain === mb.plain ? null : ma.plain < mb.plain ? a : b;
+  const ratio = breakEvenReplyRatio(a, b);
+  const posA = pricePosition(a);
+  const posB = pricePosition(b);
+  const batchA = batchDiscount(a);
+  const batchB = batchDiscount(b);
+  const changeA = lastChange(a);
+  const changeB = lastChange(b);
+
+  const pickFor = (m: Model, o: Model) =>
+    [
+      blended(m) < blended(o) && "you want the lower bill for everyday chat and text work",
+      m.price.input < o.price.input && m.price.output >= o.price.output && "your prompts are long (documents, retrieval, big system prompts) and replies are short",
+      m.price.output < o.price.output && m.price.input >= o.price.input && "replies are long, like articles, code or reports",
+      (m.contextWindow ?? 0) > (o.contextWindow ?? 0) && `you need to send more text at once (${tokens(m.contextWindow)} tokens vs ${tokens(o.contextWindow)})`,
+      m.features.vision && !o.features.vision && "you need to send images",
+      m.features.reasoning && !o.features.reasoning && "the task needs step-by-step reasoning",
+      m.price.cacheRead !== undefined && o.price.cacheRead === undefined && "you resend the same instructions or documents and want a caching discount",
+      (m.price.batchInput !== undefined && o.price.batchInput === undefined) && "you run large jobs that can wait up to a day (batch pricing)",
+      m.features.webSearch && !o.features.webSearch && "you want built-in web search",
+    ].filter(Boolean) as string[];
+  const pickA = pickFor(a, b);
+  const pickB = pickFor(b, a);
 
   const calc = `/?in=1500&out=400&rpd=1000&m=${encodeURIComponent(a.id)}&cmp=${encodeURIComponent(b.id)}`;
   const related = [...pairsWith(a.id), ...pairsWith(b.id)].filter((p) => p.slug !== pair.slug).filter((p, i, all) => all.findIndex((x) => x.slug === p.slug) === i).slice(0, 12);
@@ -250,6 +278,66 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
           <Link href={calc} className="self-start rounded-xl bg-gold px-4 py-2.5 font-[700] text-ink hover:brightness-105 sm:self-auto">
             Compare in the calculator
           </Link>
+        </section>
+
+        <section aria-labelledby="pick" className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+          <div className="max-w-[75ch] space-y-3 leading-relaxed text-slate [&_strong]:text-ink">
+            <h2 id="pick" className="text-[1.25rem] font-[700] text-ink">Which should you pick?</h2>
+            <p>
+              <strong>At scale.</strong> At 1,000 chat replies a day (1,500 tokens in, 400 out), {a.name} costs about {usd(ma.plain)} a month and {b.name} about{" "}
+              {usd(mb.plain)}.{" "}
+              {cheaperChat
+                ? `Choosing ${cheaperChat.name} saves about ${usd(gap)} a month, or ${usd(gap * 12)} a year, at that volume.`
+                : "At that volume they cost the same."}
+            </p>
+            {ratio !== null && cheapIn && cheapOut && (
+              <p>
+                <strong>The break-even point.</strong> {cheapIn.name} is cheaper while replies are shorter than about {Math.round(ratio * 100)}% of the prompt;
+                above that, {cheapOut.name}&rsquo;s lower output price wins. A typical chat reply is about 27% of its prompt, so for chat{" "}
+                {0.27 < ratio ? cheapIn.name : cheapOut.name} comes out ahead.
+              </p>
+            )}
+            <p>
+              <strong>Where they sit in the market.</strong> {a.name} is a {posA.tier} model, cheaper than {posA.cheaperThanPct}% of the {posA.poolSize} models we
+              track; {b.name} is {posB.tier === posA.tier ? "also " : ""}
+              {posB.tier}, cheaper than {posB.cheaperThanPct}%.
+            </p>
+            {(a.price.cacheRead !== undefined || b.price.cacheRead !== undefined) && (
+              <p>
+                <strong>With prompt caching.</strong> If half of each prompt is repeated text served from cache, the monthly cost becomes {usd(ma.cached)} on {a.name}
+                {a.price.cacheRead === undefined && " (no caching price, so no change)"} and {usd(mb.cached)} on {b.name}
+                {b.price.cacheRead === undefined && " (no caching price, so no change)"}.
+                {batchA !== null || batchB !== null
+                  ? ` Batch pricing takes ${batchA !== null ? `${batchA}% off ${a.name}` : `nothing off ${a.name} (not offered)`} and ${batchB !== null ? `${batchB}% off ${b.name}` : `nothing off ${b.name} (not offered)`} for jobs that can wait.`
+                  : ""}
+              </p>
+            )}
+            {(changeA || changeB) && (
+              <p>
+                <strong>Recent changes.</strong> {changeA && `${a.name}: ${changeA.text} (${dateLabel(changeA.date)}). `}
+                {changeB && `${b.name}: ${changeB.text} (${dateLabel(changeB.date)}).`}
+              </p>
+            )}
+          </div>
+          <div className="space-y-3">
+            {[
+              { m: a, list: pickA },
+              { m: b, list: pickB },
+            ].map(({ m, list }) => (
+              <div key={m.id} className="rounded-2xl border border-rule bg-paper p-5">
+                <h3 className="font-[700]">Pick {m.name} if…</h3>
+                {list.length > 0 ? (
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-slate">
+                    {list.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-2 text-slate">On price and features alone it has no edge here, so pick it for output quality or because you already use {providerInfo(m.provider).name}.</p>
+                )}
+              </div>
+            ))}
+          </div>
         </section>
 
         <AdSlot />

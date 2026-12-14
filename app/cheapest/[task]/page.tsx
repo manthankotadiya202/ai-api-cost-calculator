@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TASKS, findTask, ranking } from "@/lib/cheapest";
-import { modelHref, pricing, providerInfo } from "@/lib/data";
+import { featuredIds, modelHref, pricing, providerInfo } from "@/lib/data";
 import { dateLabel, perM, usd } from "@/lib/format";
 import { providerColor } from "@/lib/providers";
 import { site } from "@/lib/site";
@@ -38,6 +38,15 @@ export default async function CheapestPage({ params }: { params: Promise<Params>
   const t = await load(params);
   const rows = ranking(t);
   const first = rows[0];
+  const all = ranking(t, 10_000);
+  const last = all[all.length - 1];
+  const top10 = all.slice(0, 10);
+  const byProvider = new Map<string, number>();
+  for (const r of top10) byProvider.set(r.m.provider, (byProvider.get(r.m.provider) ?? 0) + 1);
+  const [leadProvider, leadCount] = [...byProvider.entries()].sort((a, b) => b[1] - a[1])[0] ?? ["", 0];
+  const popular = all.filter((r) => featuredIds.includes(r.m.id));
+  const flagship = popular[popular.length - 1];
+  const perTen = first && first.perRequest > 0 ? Math.floor(10 / first.perRequest) : null;
   const calc = `/?in=${t.inputTokens}&out=${t.outputTokens}&rpd=${t.perDay}${first ? `&m=${encodeURIComponent(first.m.id)}` : ""}`;
   return (
     <>
@@ -115,6 +124,33 @@ export default async function CheapestPage({ params }: { params: Promise<Params>
             Price your own version of this job →
           </Link>
         </div>
+        {first && all.length > 1 && (
+          <section aria-labelledby="reading" className="mt-10 max-w-[75ch] space-y-3 leading-relaxed text-slate [&_strong]:text-ink">
+            <h2 id="reading" className="text-[1.125rem] font-[700] text-ink">
+              What this ranking shows
+            </h2>
+            <p>
+              <strong>
+                {all.length} models can do this job, and the price gap is {last.perMonth > 0 ? `${Math.round(last.perMonth / first.perMonth).toLocaleString("en-US")}×` : "wide"}.
+              </strong>{" "}
+              The cheapest, {first.m.name}, costs {usd(first.perMonth)} a month; the most expensive, {last.m.name}, costs {usd(last.perMonth)} for exactly the same
+              work.{perTen ? ` At the top of the list, $10 covers about ${perTen.toLocaleString("en-US")} requests of this size.` : ""}
+            </p>
+            {flagship && flagship.m.id !== first.m.id && (
+              <p>
+                <strong>Compared with a big-name model.</strong> On {flagship.m.name}, one of the most popular models, this job costs {usd(flagship.perMonth)} a
+                month, about {Math.max(2, Math.round(flagship.perMonth / first.perMonth)).toLocaleString("en-US")}× the cheapest option. Test the cheaper models on
+                your own examples first: for many {t.short} jobs the quality difference is small.
+              </p>
+            )}
+            {leadCount > 1 && (
+              <p>
+                <strong>Who is cheapest.</strong> {byProvider.size} providers appear in the top 10, and {providerInfo(leadProvider).name} has the most, with{" "}
+                {leadCount} models.
+              </p>
+            )}
+          </section>
+        )}
         <section aria-labelledby="others" className="mt-10">
           <h2 id="others" className="text-[1.125rem] font-[700]">
             Cheapest models for other jobs
