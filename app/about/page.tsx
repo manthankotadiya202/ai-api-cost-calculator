@@ -66,6 +66,21 @@ export default function AboutPage() {
         </article>
         <div className="mx-auto max-w-3xl">
           <AuthorCard />
+          <section aria-labelledby="listed-on" className="mt-8">
+            <h2 id="listed-on" className="text-[1rem] font-[700] text-slate">Listed on</h2>
+            <div className="mt-3 flex flex-wrap items-center gap-4">
+              <a href="https://dang.ai" target="_blank" rel="dofollow noopener" style={{ display: "inline-block", textDecoration: "none" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="https://assets.dang.ai/badges/dang-verified-dark.png"
+                  alt="Verified on DANG!"
+                  width={260}
+                  height={94}
+                  style={{ display: "block", width: 260, maxWidth: "100%", height: "auto", border: 0, outline: "none", textDecoration: "none" }}
+                />
+              </a>
+            </div>
+          </section>
         </div>
       </main>
     </>
