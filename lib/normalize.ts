@@ -263,8 +263,18 @@ export function applyOverrides(models: Model[], o: Overrides): Model[] {
   return models
     .filter((m) => !hide.has(m.id))
     .map((m) => {
-      const next = { ...m, price: { ...m.price, ...(o.prices[m.id] ?? {}) } };
+      const price: Record<string, unknown> = { ...m.price };
+      for (const [k, v] of Object.entries(o.prices[m.id] ?? {})) {
+        if (v === null) delete price[k];
+        else if (v !== undefined) price[k] = v;
+      }
+      const next: Model = { ...m, price: price as unknown as Model["price"] };
       if (o.rename[m.id]) next.name = o.rename[m.id];
+      if (o.longContext && m.id in o.longContext) {
+        const lc = o.longContext[m.id];
+        if (lc) next.longContext = lc;
+        else delete next.longContext;
+      }
       return next;
     });
 }
