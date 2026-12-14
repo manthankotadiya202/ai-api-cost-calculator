@@ -11,3 +11,6 @@
 
 /embed/*
   Cache-Control: public, max-age=3600
+
+/blog/rss.xml
+  X-Robots-Tag: noindex

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { modelHref, models, pricing, providers } from "@/lib/data";
+import { isIndexable, modelHref, models, pricing, providers } from "@/lib/data";
 import { allPosts } from "@/lib/blog";
 import { site } from "@/lib/site";
 import { compareHref, pairs } from "@/lib/compare";
@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...fixed.map((p) => ({ url: `${site.url}${p}`, lastModified })),
     ...providers().map((p) => ({ url: `${site.url}/providers/${p.slug}/`, lastModified })),
-    ...models.map((m) => ({ url: `${site.url}${modelHref(m)}`, lastModified })),
+    ...models.filter(isIndexable).map((m) => ({ url: `${site.url}${modelHref(m)}`, lastModified })),
     ...pairs.map((p) => ({ url: `${site.url}${compareHref(p)}`, lastModified })),
     ...allPosts().map((p) => ({ url: `${site.url}/blog/${p.slug}/`, lastModified: new Date(`${p.date}T12:00:00Z`) })),
   ];
