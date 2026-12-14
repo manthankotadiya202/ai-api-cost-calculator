@@ -84,6 +84,8 @@ export interface Overrides {
   hide: string[];
   /** Display-name corrections, keyed by model id. */
   rename: Record<string, string>;
-  /** Manual price corrections, keyed by model id. Win over every source. */
-  prices: Record<string, Partial<Prices>>;
+  /** Manual price corrections, keyed by model id. Win over every source. Use null to remove a price a source added. */
+  prices: Record<string, { [K in keyof Prices]?: Prices[K] | null }>;
+  /** Long-context price corrections, keyed by model id. Use null to remove long-context prices a source added. */
+  longContext?: Record<string, LongContextPrices | null>;
 }

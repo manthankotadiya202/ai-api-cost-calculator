@@ -61,5 +61,12 @@
   "rename": {
     "cohere/command-r7b-12-2024": "Command R7B"
   },
-  "prices": {}
+  "prices": {
+    "openai/gpt-6.3-astra": {
+      "cacheWrite": null
+    }
+  },
+  "longContext": {
+    "openai/gpt-6.3-astra": null
+  }
 }

@@ -132,6 +132,22 @@ describe("cross-check, overrides and diff", () => {
     expect(out[0].price.output).toBe(10);
   });
 
+  it("removes prices and long-context prices overridden with null", () => {
+    const withExtras = [
+      { ...models[0], price: { ...models[0].price, cacheWrite: 10 }, longContext: { threshold: 272000, input: 16, output: 60 } },
+    ];
+    const out = applyOverrides(withExtras, {
+      providers: {},
+      hide: [],
+      rename: {},
+      prices: { "anthropic/claude-sonnet-5-5": { cacheWrite: null } },
+      longContext: { "anthropic/claude-sonnet-5-5": null },
+    });
+    expect(out[0].price).not.toHaveProperty("cacheWrite");
+    expect(out[0].price.input).toBe(models[0].price.input);
+    expect(out[0]).not.toHaveProperty("longContext");
+  });
+
   it("reports price changes, additions and removals", () => {
     const next = [{ ...models[0], price: { ...models[0].price, output: 12 } }];
     const changes = diffModels(models, next);
