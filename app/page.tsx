@@ -11,6 +11,7 @@ import { dateLabel, perM } from "@/lib/format";
 import { providerColor } from "@/lib/providers";
 import { site } from "@/lib/site";
 import { tiny, tokenCostSummary } from "@/lib/token-cost";
+import { activeModels } from "@/lib/retirement";
 
 const FAQ = [
   {
@@ -106,7 +107,7 @@ export default function Home() {
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[0.8125rem] text-white/85">
               <span className="size-2 rounded-full bg-mint" aria-hidden="true" />
-              {models.length} models from {providerList.length} providers, updated {dateLabel(pricing.updatedAt)}
+              {activeModels().length} models from {providerList.length} providers, updated {dateLabel(pricing.updatedAt)}
             </p>
             <h1 className="mt-4 max-w-[17ch] text-[2.375rem] font-[800] leading-[1.04] tracking-[-0.03em] sm:text-[3.5rem]">
               AI cost per token, for every model.
@@ -133,7 +134,7 @@ export default function Home() {
       </SiteHeader>
 
       <main id="main" className="mx-auto max-w-6xl px-5">
-        <Calculator models={models} providers={providerOptions} featured={featuredIds} />
+        <Calculator models={activeModels()} providers={providerOptions} featured={featuredIds} />
 
         <CostPerToken updated={pricing.updatedAt} />
 
