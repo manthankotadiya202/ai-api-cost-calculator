@@ -19,6 +19,7 @@ import {
   repliesFor,
   taskRanks,
 } from "@/lib/insights";
+import { deepseekHours, nextChangeFor } from "@/lib/price-watch";
 import { findModel, historyFor, isIndexable, modelHref, models, pricing, providerInfo } from "@/lib/data";
 import { dateLabel, perM, tokens, usd } from "@/lib/format";
 import { providerColor } from "@/lib/providers";
@@ -95,6 +96,8 @@ export default async function ModelPage({ params }: { params: Promise<Params> })
   ].filter(Boolean) as string[];
   const featText = feats.length > 1 ? `${feats.slice(0, -1).join(", ")} and ${feats[feats.length - 1]}` : feats[0];
 
+  const scheduledChange = nextChangeFor(m.id);
+  const offPeak = deepseekHours.models.find((x) => x.id === m.id);
   const pos = pricePosition(m);
   const rank = providerRank(m);
   const outShare = Math.round(outputShare(m) * 100);
@@ -171,6 +174,32 @@ export default async function ModelPage({ params }: { params: Promise<Params> })
       </SiteHeader>
 
       <main id="main" className="mx-auto max-w-6xl px-5">
+        {scheduledChange && (
+          <aside className="mt-6 rounded-2xl border border-amber/60 bg-paper p-4 sm:p-5" role="note">
+            <p className="font-[750]">
+              ⚠️ Price change on {dateLabel(scheduledChange.change.date)}: {scheduledChange.change.reason.toLowerCase()}
+            </p>
+            <p className="mt-1 text-slate">
+              Input goes from {perM(scheduledChange.rates.from.input)} to {perM(scheduledChange.rates.to.input)} and output from {perM(scheduledChange.rates.from.output)} to{" "}
+              {perM(scheduledChange.rates.to.output)} per 1M tokens.{" "}
+              <Link href={`/price-increases/#${scheduledChange.change.id}`} className="font-[650] text-blue hover:underline">
+                What it costs you and cheaper alternatives →
+              </Link>
+            </p>
+          </aside>
+        )}
+        {offPeak && (
+          <aside className="mt-6 rounded-2xl border border-mint/50 bg-mint-soft p-4 sm:p-5" role="note">
+            <p className="font-[750]">🌙 Half price off-peak</p>
+            <p className="mt-1 text-slate">
+              The rates below are DeepSeek&rsquo;s peak prices. Outside peak hours (and all weekend) it costs {perM(offPeak.offPeak.input)} input and {perM(offPeak.offPeak.output)} output per 1M
+              tokens.{" "}
+              <Link href="/deepseek-peak-hours/" className="font-[650] text-blue hover:underline">
+                Is it peak time now in your time zone? →
+              </Link>
+            </p>
+          </aside>
+        )}
         <section aria-labelledby="rates" className="mt-8">
           <h2 id="rates" className="text-[1.25rem] font-[700]">Rates per 1 million tokens</h2>
           <dl className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
