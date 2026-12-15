@@ -71,6 +71,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <li><Link href="/bill-analyzer/" className="hover:text-white">AI bill analyzer</Link></li>
               <li><Link href="/prompt-cost/" className="hover:text-white">Prompt cost checker</Link></li>
               <li><Link href="/token-counter/" className="hover:text-white">Token counter</Link></li>
+              <li><Link href="/price-increases/" className="hover:text-white">Upcoming price increases</Link></li>
+              <li><Link href="/deepseek-peak-hours/" className="hover:text-white">DeepSeek peak hours</Link></li>
               <li><Link href="/quiz/" className="hover:text-white">Guess the AI cost quiz</Link></li>
               <li><Link href="/subscription-vs-api/" className="hover:text-white">Subscription vs API</Link></li>
               <li><Link href="/budget/" className="hover:text-white">Budget planner</Link></li>

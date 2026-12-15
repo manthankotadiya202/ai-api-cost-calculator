@@ -20,6 +20,8 @@ const TOOLS = [
   { href: "/agent-cost/", emoji: "🤖", title: "Agent & chatbot cost", text: "The real cost of long chats and tool-using agents, with caching." },
   { href: "/cheapest/", emoji: "🏷️", title: "Cheapest model for every job", text: "Rankings for chatbots, coding, documents, translation and more." },
   { href: "/compare/", emoji: "🆚", title: "Head-to-head comparisons", text: "Two popular models compared on price and everyday jobs." },
+  { href: "/price-increases/", emoji: "⏰", title: "Upcoming price increases", text: "Announced AI price changes with a countdown and cheaper alternatives." },
+  { href: "/deepseek-peak-hours/", emoji: "🌙", title: "DeepSeek peak hours clock", text: "Is it half-price off-peak right now, in your time zone?" },
   { href: "/quiz/", emoji: "🎯", title: "Guess the AI cost quiz", text: "10 quick questions on what AI really costs. Share your score." },
   { href: "/changes/", emoji: "📈", title: "Price changes", text: "Every price cut, increase and new model, by date." },
 ];

@@ -1,0 +1,30 @@
+{
+  "_note": "Providers that charge different rates by time of day. Checked by hand against the provider's pricing page. Prices are US dollars per 1M tokens.",
+  "deepseek": {
+    "name": "DeepSeek",
+    "source": { "title": "DeepSeek API pricing", "url": "https://api-docs.deepseek.com/quick_start/pricing" },
+    "checked": "2026-12-15",
+    "peak": {
+      "days": [1, 2, 3, 4, 5],
+      "windowsUtc": [
+        [1, 4],
+        [6, 10]
+      ],
+      "note": "Peak applies Monday to Friday only. Weekends and Chinese public holidays are off-peak all day."
+    },
+    "models": [
+      {
+        "id": "deepseek/deepseek-flash",
+        "label": "deepseek-flash (V4.1 Flash)",
+        "peak": { "cacheRead": 0.006, "input": 0.3, "output": 1.2 },
+        "offPeak": { "cacheRead": 0.003, "input": 0.15, "output": 0.6 }
+      },
+      {
+        "id": "deepseek/deepseek-v4-pro",
+        "label": "deepseek-v4-pro",
+        "peak": { "cacheRead": 0.044, "input": 1.32, "output": 3.96 },
+        "offPeak": { "cacheRead": 0.022, "input": 0.66, "output": 1.98 }
+      }
+    ]
+  }
+}
