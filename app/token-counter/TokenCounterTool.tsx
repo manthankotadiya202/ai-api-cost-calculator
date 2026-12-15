@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { estimateTokens } from "@/lib/cost";
+import { loadEncoder } from "@/lib/tokenizer";
 
 export interface PricedModel {
   id: string;
@@ -13,16 +14,6 @@ export interface PricedModel {
   href: string;
   input: number;
   output: number;
-}
-
-type Encoder = { encode: (t: string) => number[] };
-let encoderPromise: Promise<Encoder> | null = null;
-function loadEncoder(): Promise<Encoder> {
-  // OpenAI's o200k tokenizer (GPT-4o and newer), loaded only when someone types.
-  encoderPromise ??= Promise.all([import("js-tiktoken/lite"), import("js-tiktoken/ranks/o200k_base")]).then(
-    ([{ Tiktoken }, ranks]) => new Tiktoken(ranks.default),
-  );
-  return encoderPromise;
 }
 
 const fmt = (n: number) => n.toLocaleString("en-US");

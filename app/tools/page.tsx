@@ -11,12 +11,16 @@ export const metadata: Metadata = {
 
 const TOOLS = [
   { href: "/", emoji: "🧮", title: "AI API cost calculator", text: `Monthly cost of any workload on ${models.length} models, side by side.` },
+  { href: "/which-model/", emoji: "🧭", title: "Which AI model should I use?", text: "Answer 4 quick questions and get the 3 best-value models for your job." },
+  { href: "/bill-analyzer/", emoji: "🧾", title: "AI bill analyzer", text: "Drop in your OpenAI or Claude usage export and see what switching would save." },
+  { href: "/prompt-cost/", emoji: "✍️", title: "Prompt cost checker", text: "Paste your real prompt and reply. Cost per request on every model." },
   { href: "/token-counter/", emoji: "🔢", title: "Token counter", text: "Paste text to count tokens and see what it costs to send." },
   { href: "/subscription-vs-api/", emoji: "⚖️", title: "Subscription vs API", text: "Is ChatGPT Plus, Claude Pro or Gemini cheaper than paying per token?" },
   { href: "/budget/", emoji: "💰", title: "Budget planner", text: "How many chats, summaries or requests your monthly budget buys." },
   { href: "/agent-cost/", emoji: "🤖", title: "Agent & chatbot cost", text: "The real cost of long chats and tool-using agents, with caching." },
   { href: "/cheapest/", emoji: "🏷️", title: "Cheapest model for every job", text: "Rankings for chatbots, coding, documents, translation and more." },
   { href: "/compare/", emoji: "🆚", title: "Head-to-head comparisons", text: "Two popular models compared on price and everyday jobs." },
+  { href: "/quiz/", emoji: "🎯", title: "Guess the AI cost quiz", text: "10 quick questions on what AI really costs. Share your score." },
   { href: "/changes/", emoji: "📈", title: "Price changes", text: "Every price cut, increase and new model, by date." },
 ];
 
@@ -27,7 +31,7 @@ export default function ToolsPage() {
         <PageTitle title="Free AI cost tools" intro="Everything here is free, needs no sign-up and runs in your browser. Prices update daily." />
       </SiteHeader>
       <main id="main" className="mx-auto max-w-6xl px-5 pt-8">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {TOOLS.map((t) => (
             <li key={t.href}>
               <Link href={t.href} className="block h-full rounded-2xl border border-rule bg-paper p-5 transition-colors hover:border-blue">
