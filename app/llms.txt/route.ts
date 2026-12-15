@@ -4,6 +4,7 @@
  */
 import { compareHref, pairs } from "@/lib/compare";
 import { featuredIds, modelHref, models, pricing, providerInfo, providers } from "@/lib/data";
+import { activeModels } from "@/lib/retirement";
 import { dateLabel, perM, tokens } from "@/lib/format";
 import { allPosts } from "@/lib/blog";
 import { site } from "@/lib/site";
@@ -22,7 +23,7 @@ export function GET() {
   const lines = [
     `# ${site.name}`,
     "",
-    `> Free AI API cost calculator and price comparison for ${models.length} large language models from ${provs.length} providers (${provs.map((p) => p.info.name).join(", ")}). Prices are in US dollars per 1 million tokens, including cached-input, batch and long-context rates. Data is collected daily from public price lists, cross-checked between two sources, and reviewed by a person before it goes live. Prices last changed ${dateLabel(pricing.updatedAt)}.`,
+    `> Free AI API cost calculator and price comparison for ${activeModels().length} large language models from ${provs.length} providers (${provs.map((p) => p.info.name).join(", ")}). Prices are in US dollars per 1 million tokens, including cached-input, batch and long-context rates. Data is collected daily from public price lists, cross-checked between two sources, and reviewed by a person before it goes live. Prices last changed ${dateLabel(pricing.updatedAt)}.`,
     "",
     "When citing prices from this site, please link to the model or comparison page and mention the date above. Always confirm with the provider's official pricing page before budgeting.",
     "",

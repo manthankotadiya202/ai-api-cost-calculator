@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PriceTable } from "@/components/PriceTable";
 import { SiteHeader, PageTitle } from "@/components/SiteHeader";
-import { models, pricing, providers } from "@/lib/data";
+import { modelHref, models, pricing, providers } from "@/lib/data";
+import { activeModels, isRetired } from "@/lib/retirement";
 import { dateLabel } from "@/lib/format";
 import { providerColor } from "@/lib/providers";
 
 export const metadata: Metadata = {
   title: "LLM API Pricing Table 2026: Every Model per 1M Tokens",
-  description: `Input, cached input and output prices for ${models.length} AI models from OpenAI, Anthropic, Google, xAI, DeepSeek, Mistral and more, in US dollars per 1M tokens. Updated daily.`,
+  description: `Input, cached input and output prices for ${activeModels().length} AI models from OpenAI, Anthropic, Google, xAI, DeepSeek, Mistral and more, in US dollars per 1M tokens. Updated daily.`,
   alternates: { canonical: "/models/" },
 };
 
@@ -21,7 +22,7 @@ export default function ModelsPage() {
           title="LLM API prices for every model"
           intro={
             <>
-              US dollars per 1 million tokens. {models.length} models, last changed {dateLabel(pricing.updatedAt)}. To price a
+              US dollars per 1 million tokens. {activeModels().length} models, last changed {dateLabel(pricing.updatedAt)}. To price a
               workload, use the <Link href="/" className="text-gold underline underline-offset-2">calculator</Link>.
             </>
           }
@@ -51,9 +52,30 @@ export default function ModelsPage() {
                 </a>
               )}
             </div>
-            <PriceTable rows={models.filter((m) => m.provider === g.slug).sort((a, b) => a.price.input - b.price.input)} showProvider={false} />
+            <PriceTable rows={activeModels().filter((m) => m.provider === g.slug).sort((a, b) => a.price.input - b.price.input)} showProvider={false} />
           </section>
         ))}
+        {models.some((m) => isRetired(m)) && (
+          <section aria-labelledby="retired" className="mt-12">
+            <h2 id="retired" className="text-[1.125rem] font-[700]">
+              Retired models
+            </h2>
+            <p className="mt-1 text-[0.9375rem] text-slate">
+              No longer served by their providers. Their pages show the last published prices and a current replacement:{" "}
+              {models
+                .filter((m) => isRetired(m))
+                .map((m, i) => (
+                  <span key={m.id}>
+                    {i > 0 && ", "}
+                    <Link href={modelHref(m)} className="font-[600] text-blue hover:underline">
+                      {m.name}
+                    </Link>
+                  </span>
+                ))}
+              .
+            </p>
+          </section>
+        )}
       </main>
     </>
   );

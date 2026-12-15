@@ -20,6 +20,7 @@ import {
   taskRanks,
 } from "@/lib/insights";
 import { deepseekHours, nextChangeFor } from "@/lib/price-watch";
+import { replacementFor, retirement } from "@/lib/retirement";
 import { findModel, historyFor, isIndexable, modelHref, models, pricing, providerInfo } from "@/lib/data";
 import { dateLabel, perM, tokens, usd } from "@/lib/format";
 import { providerColor } from "@/lib/providers";
@@ -97,6 +98,8 @@ export default async function ModelPage({ params }: { params: Promise<Params> })
   const featText = feats.length > 1 ? `${feats.slice(0, -1).join(", ")} and ${feats[feats.length - 1]}` : feats[0];
 
   const scheduledChange = nextChangeFor(m.id);
+  const retire = retirement(m);
+  const successor = retire ? replacementFor(m) : undefined;
   const offPeak = deepseekHours.models.find((x) => x.id === m.id);
   const pos = pricePosition(m);
   const rank = providerRank(m);
@@ -168,12 +171,36 @@ export default async function ModelPage({ params }: { params: Promise<Params> })
             {perM(pr.input)} per million input tokens and {perM(pr.output)} per million output tokens
             {m.contextWindow ? `, with a ${tokens(m.contextWindow)}-token context window` : ""}.
             {featText && ` Supports ${featText}.`}
-            {m.deprecationDate && ` ${p.name} plans to retire it on ${m.deprecationDate}.`}
+            {retire && (retire.retired ? ` ${p.name} retired it on ${dateLabel(retire.date)}.` : ` ${p.name} plans to retire it on ${dateLabel(retire.date)}.`)}
           </p>
         </div>
       </SiteHeader>
 
       <main id="main" className="mx-auto max-w-6xl px-5">
+        {retire && (
+          <aside className={`mt-6 rounded-2xl border p-4 sm:p-5 ${retire.retired ? "border-amber bg-paper" : "border-amber/60 bg-paper"}`} role="note">
+            <p className="font-[750]">
+              {retire.retired
+                ? `⛔ Retired on ${dateLabel(retire.date)}`
+                : `⏳ Retiring on ${dateLabel(retire.date)}`}
+            </p>
+            <p className="mt-1 text-slate">
+              {retire.retired
+                ? `${p.name} no longer serves ${m.name}, so API requests to it fail. The prices below are its last published rates.`
+                : `After that date ${p.name} stops serving ${m.name} and requests to it will fail. Plan your move before then.`}
+              {successor && (
+                <>
+                  {" "}
+                  Closest current {p.name} model:{" "}
+                  <Link href={modelHref(successor)} className="font-[650] text-blue hover:underline">
+                    {successor.name}
+                  </Link>{" "}
+                  ({perM(successor.price.input)} input, {perM(successor.price.output)} output per 1M tokens).
+                </>
+              )}
+            </p>
+          </aside>
+        )}
         {scheduledChange && (
           <aside className="mt-6 rounded-2xl border border-amber/60 bg-paper p-4 sm:p-5" role="note">
             <p className="font-[750]">

@@ -97,7 +97,7 @@ export function QuizTool({ questions, url }: { questions: QuizQuestion[]; url: s
             {copied ? "✓ Copied, paste it anywhere" : "Share your score"}
           </button>
           <a
-            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(url)}`}
+            href={`https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(url)}`}
             target="_blank"
             rel="noopener"
             className="rounded-full border border-rule bg-paper px-5 py-2.5 font-[650] hover:border-slate"
