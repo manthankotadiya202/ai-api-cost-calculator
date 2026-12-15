@@ -5,10 +5,12 @@ import { AlertSignup } from "@/components/AlertSignup";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
 import { CoinMark } from "@/components/Logo";
+import { CostPerToken } from "@/components/CostPerToken";
 import { featuredIds, modelHref, models, pricing, providers } from "@/lib/data";
 import { dateLabel, perM } from "@/lib/format";
 import { providerColor } from "@/lib/providers";
 import { site } from "@/lib/site";
+import { tiny, tokenCostSummary } from "@/lib/token-cost";
 
 const FAQ = [
   {
@@ -51,6 +53,18 @@ const COINS = [
 ];
 
 export default function Home() {
+  const tc = tokenCostSummary();
+  const faq = [
+    {
+      q: "How much does an AI token cost?",
+      a: `As of ${dateLabel(pricing.updatedAt)}, AI models cost from ${perM(tc.input.min)} to ${perM(tc.input.max)} per million input tokens and ${perM(tc.output.min)} to ${perM(tc.output.max)} per million output tokens across the ${tc.count} current models we price. The median model charges ${perM(tc.input.median)} per million input tokens and ${perM(tc.output.median)} per million output tokens.`,
+    },
+    {
+      q: "What is the cost of a single AI token?",
+      a: `A single token costs between ${tiny(tc.input.min / 1e6)} and ${tiny(tc.output.max / 1e6)}, depending on the model and whether it is an input or output token. Because one token is so cheap, providers quote prices per million tokens; a million tokens is roughly 750,000 English words.`,
+    },
+    ...FAQ,
+  ];
   const providerList = providers();
   const providerOptions = providerList.map((p) => ({ slug: p.slug, name: p.info.name }));
   const popular = featuredIds.map((id) => models.find((m) => m.id === id)!).filter(Boolean);
@@ -81,7 +95,7 @@ export default function Home() {
             },
             {
               "@type": "FAQPage",
-              mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+              mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
             },
           ],
         }}
@@ -95,8 +109,9 @@ export default function Home() {
               {models.length} models from {providerList.length} providers, updated {dateLabel(pricing.updatedAt)}
             </p>
             <h1 className="mt-4 max-w-[17ch] text-[2.375rem] font-[800] leading-[1.04] tracking-[-0.03em] sm:text-[3.5rem]">
-              Know what your AI API bill will be before it arrives.
+              AI cost per token, for every model.
             </h1>
+            <p className="mt-3 text-[1.25rem] font-[650] text-gold">Know what your AI API bill will be before it arrives.</p>
             <p className="mt-4 max-w-[52ch] text-[1.0625rem] leading-relaxed text-white/75">
               Enter your usage once and see the monthly cost on every major model: OpenAI, Claude, Gemini, Grok, DeepSeek,
               Mistral and more. Free, no sign-up.
@@ -119,6 +134,8 @@ export default function Home() {
 
       <main id="main" className="mx-auto max-w-6xl px-5">
         <Calculator models={models} providers={providerOptions} featured={featuredIds} />
+
+        <CostPerToken updated={pricing.updatedAt} />
 
         <AdSlot />
 
@@ -163,7 +180,7 @@ export default function Home() {
             Questions about AI API pricing
           </h2>
           <div className="mt-4 divide-y divide-rule rounded-2xl border border-rule bg-paper">
-            {FAQ.map((f) => (
+            {faq.map((f) => (
               <details key={f.q} className="group px-5 py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-[650] [&::-webkit-details-marker]:hidden">
                   {f.q}
