@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T21:43:19.056Z",
+  "updatedAt": "2026-12-15T01:52:36.597Z",
   "sources": [
     {
       "id": "litellm",
@@ -822,8 +822,8 @@
       "sourceKey": "deepseek-v4-pro",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.89,
-        "output": 1.5069,
+        "input": 0.70825,
+        "output": 1.5013,
         "match": false
       }
     },
@@ -1559,9 +1559,9 @@
       "sourceKey": "minimax/MiniMax-M3.1-Flash",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.075,
-        "output": 0.3,
-        "match": false
+        "input": 0.15,
+        "output": 0.6,
+        "match": true
       }
     },
     {
@@ -2227,7 +2227,7 @@
       "sourceKey": "moonshot/kimi-k3.1-pro",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.253,
+        "input": 0.21,
         "output": 8.1,
         "match": false
       }
@@ -2952,9 +2952,9 @@
       "sourceKey": "gpt-5.6-sol",
       "crossCheck": {
         "source": "openrouter",
-        "input": 5.5,
-        "output": 33,
-        "match": false
+        "input": 5,
+        "output": 30,
+        "match": true
       }
     },
     {
@@ -4675,9 +4675,9 @@
       "sourceKey": "zai/glm-5.1",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.9394,
-        "output": 2.9524,
-        "match": false
+        "input": 1.4,
+        "output": 4.4,
+        "match": true
       }
     },
     {
@@ -4759,8 +4759,8 @@
       "sourceKey": "zai/glm-5.3-flash",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.074,
-        "output": 0.24,
+        "input": 0.042,
+        "output": 0.184,
         "match": false
       }
     },
