@@ -11,9 +11,14 @@
     "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
     "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
     "https://openai.com/index/introducing-gpt-6-3-astra",
-    "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/"
+    "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+    "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+    "https://openai.com/index/is-insurance-the-answer",
+    "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
   ],
   "explained": [
-    "google/gemini-omni-1.1-flash"
+    "google/gemini-omni-1.1-flash",
+    "openai/gpt-6.3-astra",
+    "zai/glm-5.4"
   ]
 }
