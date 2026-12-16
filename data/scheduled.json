@@ -14,7 +14,7 @@
         { "id": "google/gemini-3.6-flash", "from": { "input": 0.75, "cacheRead": 0.075, "output": 3.75 }, "to": { "input": 1.5, "cacheRead": 0.15, "output": 7.5 } }
       ],
       "sources": [{ "title": "Google Cloud generative AI pricing", "url": "https://cloud.google.com/model-garden/pricing" }],
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     },
     {
       "id": "gemini-4-2026-12",
@@ -31,7 +31,7 @@
         { "title": "Google Cloud generative AI pricing", "url": "https://cloud.google.com/model-garden/pricing" },
         { "title": "The Register: Google doubles API prices for Gemini coding models", "url": "https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004" }
       ],
-      "checked": "2026-12-15"
+      "checked": "2026-12-16"
     }
   ]
 }
