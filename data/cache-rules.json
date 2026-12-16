@@ -1,0 +1,40 @@
+{
+  "_note": "How long each provider keeps a cached prompt and what it charges to save one. Checked by hand against the providers' own documentation. Multipliers are times the model's normal input price; input and cache-read prices come from models.json.",
+  "checked": "2026-12-16",
+  "providers": [
+    {
+      "provider": "anthropic",
+      "name": "Claude",
+      "source": { "title": "Claude prompt caching", "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching" },
+      "minTokens": 512,
+      "options": [
+        { "label": "5-minute cache", "minutes": 5, "write": 1.25, "readsExtend": true },
+        { "label": "1-hour cache", "minutes": 60, "write": 2, "readsExtend": true }
+      ],
+      "optOut": "Off unless you add cache_control to the request.",
+      "models": ["anthropic/claude-fable-5-2", "anthropic/claude-opus-5-5", "anthropic/claude-sonnet-5-5", "anthropic/claude-haiku-5-5"]
+    },
+    {
+      "provider": "openai",
+      "name": "GPT",
+      "source": { "title": "OpenAI prompt caching", "url": "https://developers.openai.com/api/docs/guides/prompt-caching" },
+      "minTokens": 1024,
+      "options": [
+        { "label": "30-minute cache", "minutes": 30, "write": 1.25, "readsExtend": true },
+        { "label": "12-hour cache", "minutes": 720, "write": 2.5, "readsExtend": false }
+      ],
+      "optOut": "On by default. Use explicit mode with no breakpoints to avoid writes.",
+      "models": ["openai/gpt-6.3-astra", "openai/gpt-6.2-sol", "openai/gpt-6.1-terra", "openai/gpt-6-luna"]
+    },
+    {
+      "provider": "google",
+      "name": "Gemini 4",
+      "source": { "title": "Gemini context caching", "url": "https://aistudio.google.com/docs/caching" },
+      "minTokens": 4096,
+      "from": "2027-01-12",
+      "options": [{ "label": "5-minute cache", "minutes": 5, "write": 1.25, "readsExtend": true }],
+      "optOut": "On by default. Set cache_control to off to avoid writes.",
+      "models": ["google/gemini-4-carbon", "google/gemini-4-neon", "google/gemini-4-hydrogen"]
+    }
+  ]
+}

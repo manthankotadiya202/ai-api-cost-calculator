@@ -42,6 +42,7 @@ export function GET() {
     `- [Subscription vs API](${url("/subscription-vs-api/")}): compare ChatGPT, Claude and Gemini plans with pay-per-token API cost`,
     `- [Budget planner](${url("/budget/")}): how many requests a monthly budget buys on each model`,
     `- [Agent and chatbot cost calculator](${url("/agent-cost/")}): real cost of multi-turn chats and tool-using agents, with caching`,
+    `- [Prompt caching calculator](${url("/prompt-caching/")}): whether caching a repeated prompt saves money on Claude, GPT and Gemini 4, by cache lifetime and time between requests`,
     `- [Cheapest model for every job](${url("/cheapest/")}): rankings for chatbots, coding, summarizing, long documents, translation, images and reasoning`,
     `- [Head-to-head comparisons](${url("/compare/")}): ${pairs.length} pages comparing popular models on price and everyday job costs`,
     `- [Price changes](${url("/changes/")}): dated history of every price cut, increase, new model and retirement`,
