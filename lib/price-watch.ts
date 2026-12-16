@@ -18,7 +18,7 @@ export interface ScheduledChange {
   title: string;
   summary: string;
   reason: string;
-  models: { id: string; from: Rates; to: Rates }[];
+  models: { id: string; name: string; from: Rates; to: Rates }[];
   sources: { title: string; url: string }[];
   checked: string;
 }

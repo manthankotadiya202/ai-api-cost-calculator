@@ -32,3 +32,14 @@ describe("model retirement", () => {
     }
   });
 });
+
+describe("removed models", () => {
+  it("redirects each removed model's page to a current page, never to itself", async () => {
+    const { redirectsFor } = await import("../lib/retired");
+    const fake = { removedOn: "2026-12-16", model: { ...models.find((m) => m.provider === "google")!, id: "google/old-model", model: "old-model", name: "Old Model" } };
+    const [r] = redirectsFor([fake]);
+    expect(r.from).toBe("/models/google/old-model/");
+    expect(r.to).not.toBe(r.from);
+    expect(r.to.startsWith("/models/google/") || r.to === "/providers/google/").toBe(true);
+  });
+});
