@@ -7,6 +7,9 @@ import { TASKS, ranking, type Task } from "./cheapest";
 import { costFor } from "./cost";
 import { changelog, isIndexable, models, providerInfo } from "./data";
 import type { Model } from "./types";
+import retiredFile from "../data/retired.json";
+
+const retiredName = (id: string) => (retiredFile.models as { model: Model }[]).find((e) => e.model.id === id)?.model.name;
 
 /** Typical chat mix used across the site: 3 input tokens for each output token. */
 const blend = (m: Model) => (3 * m.price.input + m.price.output) / 4;
@@ -102,7 +105,7 @@ export function providerChanges(provider: string, limit = 6) {
   for (const entry of changelog) {
     for (const c of entry.changes) {
       if (!c.id.startsWith(`${provider}/`)) continue;
-      const name = byId.get(c.id)?.name ?? c.id.slice(provider.length + 1);
+      const name = byId.get(c.id)?.name ?? retiredName(c.id) ?? c.id.slice(provider.length + 1);
       const text =
         c.type === "price"
           ? `${name}: ${FIELD[c.field] ?? c.field} price ${c.to !== null && c.from !== null && c.to < c.from ? "cut" : "changed"} from $${c.from} to $${c.to} per 1M tokens`

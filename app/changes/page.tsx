@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteHeader, PageTitle } from "@/components/SiteHeader";
 import { AlertSignup } from "@/components/AlertSignup";
 import { changelog, findModel, modelHref, providers } from "@/lib/data";
+import { nameFor } from "@/lib/retired";
 import { dateLabel, perM } from "@/lib/format";
 import { providerColor } from "@/lib/providers";
 import type { Change } from "@/lib/types";
@@ -30,7 +31,7 @@ function Item({ c }: { c: Change }) {
       {m.name}
     </Link>
   ) : (
-    <span className="font-[650]">{c.id}</span>
+    <span className="font-[650]">{nameFor(c.id) ?? c.id}</span>
   );
   let tag = { text: "Changed", cls: "bg-canvas text-slate" };
   let detail: React.ReactNode = null;

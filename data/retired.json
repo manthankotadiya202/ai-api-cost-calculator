@@ -1,0 +1,38 @@
+{
+  "_note": "Models the price sync has removed (retired by their provider). Kept so their old pages can redirect to a current model. Written by scripts/sync-prices.ts; safe to edit by hand.",
+  "models": [
+    {
+      "removedOn": "2026-12-16",
+      "model": {
+        "id": "google/gemini-4-argon",
+        "provider": "google",
+        "model": "gemini-4-argon",
+        "name": "Gemini 4 Argon",
+        "contextWindow": 1048576,
+        "maxOutput": 1048576,
+        "price": {
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
+          "batchInput": 2,
+          "batchOutput": 10
+        },
+        "features": {
+          "vision": true,
+          "functionCalling": true,
+          "reasoning": true,
+          "promptCaching": true,
+          "webSearch": true
+        },
+        "deprecationDate": "2026-12-15",
+        "sourceKey": "gemini/gemini-4-argon",
+        "crossCheck": {
+          "source": "openrouter",
+          "input": 4,
+          "output": 20,
+          "match": true
+        }
+      }
+    }
+  ]
+}

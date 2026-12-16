@@ -24,6 +24,7 @@ const DATA = path.join(ROOT, "data");
 const MODELS_FILE = path.join(DATA, "models.json");
 const CHANGELOG_FILE = path.join(DATA, "changelog.json");
 const OVERRIDES_FILE = path.join(DATA, "overrides.json");
+const RETIRED_FILE = path.join(DATA, "retired.json");
 const SUMMARY_FILE = path.join(ROOT, ".sync", "summary.md");
 
 const LITELLM_URL = "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json";
@@ -89,6 +90,8 @@ async function main() {
   const data: PricingData = { updatedAt: new Date().toISOString(), sources, models };
   await writeFile(MODELS_FILE, JSON.stringify(data, null, 2) + "\n");
 
+  await recordRetired(prevModels, models, today);
+
   if (prev && changes.length > 0) {
     changelog.unshift({ date: today, changes });
     await writeFile(CHANGELOG_FILE, JSON.stringify(changelog, null, 2) + "\n");
@@ -101,6 +104,25 @@ async function main() {
   await writeFile(SUMMARY_FILE, summary(changes, warnings, models.length, Boolean(prev)));
 
   console.log(`Wrote ${models.length} models, ${changes.length} changes, ${warnings.length} warnings.`);
+}
+
+/**
+ * Keep the last known details of every model that drops out of the data, so its old page can
+ * redirect to a current replacement instead of returning a 404. A model that comes back is
+ * taken off the list again.
+ */
+async function recordRetired(prevModels: PricingData["models"], models: PricingData["models"], today: string) {
+  type Entry = { removedOn: string; model: PricingData["models"][number] };
+  const file: { _note?: string; models: Entry[] } = existsSync(RETIRED_FILE)
+    ? JSON.parse(await readFile(RETIRED_FILE, "utf8"))
+    : { _note: "Models the price sync has removed. Kept so their old pages can redirect to a current model.", models: [] };
+  const now = new Set(models.map((m) => m.id));
+  const known = new Set(file.models.map((e) => e.model.id));
+  const gone = prevModels.filter((m) => !now.has(m.id) && !known.has(m.id)).map((model) => ({ removedOn: today, model }));
+  const kept = file.models.filter((e) => !now.has(e.model.id));
+  if (gone.length === 0 && kept.length === file.models.length) return;
+  file.models = [...kept, ...gone];
+  await writeFile(RETIRED_FILE, JSON.stringify(file, null, 2) + "\n");
 }
 
 function summary(

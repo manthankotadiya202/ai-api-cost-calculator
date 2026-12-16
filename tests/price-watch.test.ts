@@ -20,15 +20,18 @@ describe("DeepSeek peak hours", () => {
 });
 
 describe("scheduled price changes", () => {
-  it("only lists models that exist, with valid dates and higher or lower prices", () => {
+  it("has valid entries; upcoming changes point at models that still exist", () => {
     for (const c of changes) {
       expect(c.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(c.sources.length).toBeGreaterThan(0);
       for (const x of c.models) {
-        expect(models.some((m) => m.id === x.id)).toBe(true);
+        // Every model carries its name, so history still reads right after a model is retired.
+        expect(x.name.length).toBeGreaterThan(0);
         expect(x.to.input).not.toBe(x.from.input);
       }
     }
+    // Past changes may mention models that have since been retired and removed; upcoming ones may not.
+    for (const c of upcoming()) for (const x of c.models) expect(models.some((m) => m.id === x.id)).toBe(true);
   });
 
   it("splits upcoming and recent by date", () => {

@@ -33,7 +33,9 @@ function RatesRow({ label, from, to }: { label: string; from?: number; to?: numb
 }
 
 function ChangeCard({ c, upcomingChange }: { c: ScheduledChange; upcomingChange: boolean }) {
-  const affected = c.models.map((x) => ({ ...x, m: models.find((m) => m.id === x.id) })).filter((x) => x.m);
+  // Every model named in the change, including any that have since been retired and removed.
+  const all = c.models.map((x) => ({ ...x, m: models.find((m) => m.id === x.id) }));
+  const affected = all.filter((x) => x.m);
   const lead = affected[0];
   const impact = lead ? monthlyBeforeAfter(lead.m!, lead.from, lead.to) : null;
   const alts = lead && impact ? alternativesFor(lead.m!, impact.after) : [];
@@ -55,7 +57,7 @@ function ChangeCard({ c, upcomingChange }: { c: ScheduledChange; upcomingChange:
       <div className="mt-5 grid gap-6 lg:grid-cols-2">
         <div>
           <h3 className="font-[700]">
-            {sameRates && affected.length > 1 ? `${affected.map((x) => x.m!.name).join(", ")}: per 1M tokens` : `${lead?.m?.name}: per 1M tokens`}
+            {sameRates && all.length > 1 ? `${all.map((x) => x.name).join(", ")}: per 1M tokens` : `${lead?.m?.name ?? all[0]?.name}: per 1M tokens`}
           </h3>
           <table className="mt-2 w-full text-[0.9375rem]">
             <thead className="text-left text-[0.8125rem] text-slate">
@@ -82,15 +84,19 @@ function ChangeCard({ c, upcomingChange }: { c: ScheduledChange; upcomingChange:
               <strong>{usd(impact.after)} a month</strong>, {usd(impact.after - impact.before)} more.
             </p>
           )}
-          {affected.length > 1 && (
+          {all.length > 1 && (
             <p className="mt-2 text-[0.875rem] text-slate">
               Affected:{" "}
-              {affected.map((x, i) => (
+              {all.map((x, i) => (
                 <span key={x.id}>
                   {i > 0 && ", "}
-                  <Link href={modelHref(x.m!)} className="font-[600] text-blue hover:underline">
-                    {x.m!.name}
-                  </Link>
+                  {x.m ? (
+                    <Link href={modelHref(x.m)} className="font-[600] text-blue hover:underline">
+                      {x.name}
+                    </Link>
+                  ) : (
+                    <span className="font-[600]">{x.name} (since retired)</span>
+                  )}
                 </span>
               ))}
             </p>
