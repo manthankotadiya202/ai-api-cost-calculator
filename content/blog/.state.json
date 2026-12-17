@@ -17,11 +17,16 @@
     "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
     "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
     "https://openai.com/index/the-judgement-bubble",
-    "https://www.theverge.com/ai-artificial-intelligence/1056516/wikimedia-wikipedia-hardware-costs-ai-bots"
+    "https://www.theverge.com/ai-artificial-intelligence/1056516/wikimedia-wikipedia-hardware-costs-ai-bots",
+    "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
+    "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
   ],
   "explained": [
     "google/gemini-omni-1.1-flash",
     "openai/gpt-6.3-astra",
-    "zai/glm-5.4"
+    "zai/glm-5.4",
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare"
   ]
 }
