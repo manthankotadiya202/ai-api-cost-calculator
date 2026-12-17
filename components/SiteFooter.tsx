@@ -38,6 +38,7 @@ export const FOOTER_COLUMNS: { title: string; links: { href: string; label: stri
     links: [
       { href: "/changes/", label: "Price changes" },
       { href: "/price-increases/", label: "Upcoming increases" },
+      { href: "/model-shutdowns/", label: "Model shutdowns" },
       { href: "/deepseek-peak-hours/", label: "DeepSeek peak hours" },
       ...(site.alertsEnabled ? [{ href: "/alerts/", label: "Price alerts by email" }] : []),
       { href: "/data/models.json", label: "Price data (JSON)" },
