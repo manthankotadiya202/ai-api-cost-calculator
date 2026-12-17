@@ -11,6 +11,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
+  // Keep links exactly as written. Without this, <Link> drops the trailing slash from any path
+  // whose last segment has a dot (e.g. /models/openai/gpt-5.4-mini/), so every such link took a
+  // redirect hop on Cloudflare and showed up in Search Console as "Page with redirect".
+  skipTrailingSlashRedirect: true,
   poweredByHeader: false,
 };
 
