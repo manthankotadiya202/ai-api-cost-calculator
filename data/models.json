@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T01:52:36.597Z",
+  "updatedAt": "2026-12-17T13:10:52.661Z",
   "sources": [
     {
       "id": "litellm",
@@ -794,8 +794,8 @@
       "sourceKey": "deepseek/deepseek-v3.2",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.28,
-        "output": 0.42,
+        "input": 0.26,
+        "output": 0.38,
         "match": false
       }
     },
@@ -822,8 +822,8 @@
       "sourceKey": "deepseek-v4-pro",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.70825,
-        "output": 1.5013,
+        "input": 0.888188,
+        "output": 1.5082,
         "match": false
       }
     },
@@ -1128,36 +1128,6 @@
         "input": 0.825,
         "output": 4.125,
         "match": false
-      }
-    },
-    {
-      "id": "google/gemini-4-argon",
-      "provider": "google",
-      "model": "gemini-4-argon",
-      "name": "Gemini 4 Argon",
-      "contextWindow": 1048576,
-      "maxOutput": 1048576,
-      "price": {
-        "input": 4,
-        "output": 20,
-        "cacheRead": 0.2,
-        "batchInput": 2,
-        "batchOutput": 10
-      },
-      "features": {
-        "vision": true,
-        "functionCalling": true,
-        "reasoning": true,
-        "promptCaching": true,
-        "webSearch": true
-      },
-      "deprecationDate": "2026-12-15",
-      "sourceKey": "gemini/gemini-4-argon",
-      "crossCheck": {
-        "source": "openrouter",
-        "input": 4,
-        "output": 20,
-        "match": true
       }
     },
     {
@@ -2199,8 +2169,8 @@
       "sourceKey": "moonshot/kimi-k3",
       "crossCheck": {
         "source": "openrouter",
-        "input": 1.5,
-        "output": 7.5,
+        "input": 0.192,
+        "output": 15.9,
         "match": false
       }
     },
@@ -2227,7 +2197,7 @@
       "sourceKey": "moonshot/kimi-k3.1-pro",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.21,
+        "input": 0.207,
         "output": 8.1,
         "match": false
       }
@@ -3148,6 +3118,34 @@
       }
     },
     {
+      "id": "openai/gpt-6-luna-healthcare",
+      "provider": "openai",
+      "model": "gpt-6-luna-healthcare",
+      "name": "GPT-6 luna healthcare",
+      "contextWindow": 922000,
+      "maxOutput": 128000,
+      "price": {
+        "input": 0.1,
+        "output": 0.5,
+        "cacheRead": 0.01,
+        "cacheWrite": 0.125
+      },
+      "longContext": {
+        "threshold": 272000,
+        "input": 0.2,
+        "output": 0.75,
+        "cacheRead": 0.02
+      },
+      "features": {
+        "vision": true,
+        "functionCalling": true,
+        "reasoning": true,
+        "promptCaching": true,
+        "webSearch": true
+      },
+      "sourceKey": "gpt-6-luna-healthcare"
+    },
+    {
       "id": "openai/gpt-6-rosalind",
       "provider": "openai",
       "model": "gpt-6-rosalind",
@@ -3309,6 +3307,34 @@
         "output": 5,
         "match": true
       }
+    },
+    {
+      "id": "openai/gpt-6.1-terra-healthcare",
+      "provider": "openai",
+      "model": "gpt-6.1-terra-healthcare",
+      "name": "GPT-6.1 terra healthcare",
+      "contextWindow": 922000,
+      "maxOutput": 128000,
+      "price": {
+        "input": 1,
+        "output": 5,
+        "cacheRead": 0.05,
+        "cacheWrite": 1.25
+      },
+      "longContext": {
+        "threshold": 272000,
+        "input": 2,
+        "output": 7.5,
+        "cacheRead": 0.1
+      },
+      "features": {
+        "vision": true,
+        "functionCalling": true,
+        "reasoning": true,
+        "promptCaching": true,
+        "webSearch": true
+      },
+      "sourceKey": "gpt-6.1-terra-healthcare"
     },
     {
       "id": "openai/gpt-6.2-astra",
@@ -3494,6 +3520,34 @@
         "output": 40,
         "match": true
       }
+    },
+    {
+      "id": "openai/gpt-6.3-astra-healthcare",
+      "provider": "openai",
+      "model": "gpt-6.3-astra-healthcare",
+      "name": "GPT-6.3 astra healthcare",
+      "contextWindow": 922000,
+      "maxOutput": 128000,
+      "price": {
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.4,
+        "cacheWrite": 10
+      },
+      "longContext": {
+        "threshold": 272000,
+        "input": 16,
+        "output": 60,
+        "cacheRead": 0.8
+      },
+      "features": {
+        "vision": true,
+        "functionCalling": true,
+        "reasoning": true,
+        "promptCaching": true,
+        "webSearch": true
+      },
+      "sourceKey": "gpt-6.3-astra-healthcare"
     },
     {
       "id": "openai/gpt-daybreak-blue-latest",
@@ -4597,9 +4651,9 @@
       "sourceKey": "zai/glm-4.7",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.6,
-        "output": 2.2,
-        "match": true
+        "input": 0.4,
+        "output": 1.75,
+        "match": false
       }
     },
     {
@@ -4759,8 +4813,8 @@
       "sourceKey": "zai/glm-5.3-flash",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.042,
-        "output": 0.184,
+        "input": 0.074,
+        "output": 0.24,
         "match": false
       }
     },

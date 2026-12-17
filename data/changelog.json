@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-17",
+    "changes": [
+      {
+        "id": "openai/gpt-6-luna-healthcare",
+        "type": "added"
+      },
+      {
+        "id": "openai/gpt-6.1-terra-healthcare",
+        "type": "added"
+      },
+      {
+        "id": "openai/gpt-6.3-astra-healthcare",
+        "type": "added"
+      },
+      {
+        "id": "google/gemini-4-argon",
+        "type": "removed"
+      }
+    ]
+  },
+  {
     "date": "2026-12-13",
     "changes": [
       {
