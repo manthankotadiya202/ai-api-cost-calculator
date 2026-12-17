@@ -6,7 +6,7 @@
       "date": "2027-01-01",
       "provider": "google",
       "title": "Gemini 3.8, 3.7 and 3.6 Flash prices double",
-      "summary": "Google's introductory discount on its Flash models ends on December 31, 2026. From January 1, 2027, input, cached input and output prices all double.",
+      "summary": "Google's introductory discount on its Flash models ends on December 31, 2026. From January 1, 2027, input, cached input and output prices all double. On Google Cloud, Gemini 3.7 and 3.6 Flash are then retired on January 28, 2027.",
       "reason": "Introductory pricing ends",
       "models": [
         {
@@ -56,9 +56,13 @@
         {
           "title": "Google Cloud generative AI pricing",
           "url": "https://cloud.google.com/model-garden/pricing"
+        },
+        {
+          "title": "Google Cloud model versions and lifecycle",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions"
         }
       ],
-      "checked": "2026-12-16"
+      "checked": "2026-12-17"
     },
     {
       "id": "gemini-4-2026-12",
@@ -107,7 +111,7 @@
           "url": "https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004"
         }
       ],
-      "checked": "2026-12-16"
+      "checked": "2026-12-17"
     }
   ]
 }
