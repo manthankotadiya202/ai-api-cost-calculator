@@ -37,6 +37,7 @@ export function GET() {
     `- [AI bill analyzer](${url("/bill-analyzer/")}): read an OpenAI or Claude usage export in the browser and price the same usage on every model`,
     `- [Prompt cost checker](${url("/prompt-cost/")}): cost per request, per 1,000 requests and per month for a real prompt and reply on every model`,
     `- [Upcoming AI price increases](${url("/price-increases/")}): announced API price changes checked against official pricing pages, with cost impact and alternatives`,
+    `- [AI model shutdown checker](${url("/model-shutdowns/")}): which AI models are shutting down or rerouted, the date, the provider's suggested replacement and the cost of switching`,
     `- [DeepSeek peak hours](${url("/deepseek-peak-hours/")}): whether DeepSeek's API is at peak or half-price off-peak rates right now, in any time zone`,
     `- [Guess the AI cost quiz](${url("/quiz/")}): ten questions on AI API prices, built from current price data`,
     `- [Subscription vs API](${url("/subscription-vs-api/")}): compare ChatGPT, Claude and Gemini plans with pay-per-token API cost`,
