@@ -27,6 +27,8 @@
     "openai/gpt-6.3-astra",
     "zai/glm-5.4",
     "openai/gpt-6-luna-healthcare",
-    "openai/gpt-6.1-terra-healthcare"
+    "openai/gpt-6.1-terra-healthcare",
+    "mistral/mistral-5-0-flash",
+    "mistral/mistral-5-0-nano"
   ]
 }
