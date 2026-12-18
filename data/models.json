@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T13:10:52.661Z",
+  "updatedAt": "2026-12-18T12:51:09.816Z",
   "sources": [
     {
       "id": "litellm",
@@ -1702,6 +1702,102 @@
         "webSearch": false
       },
       "sourceKey": "mistral/ministral-8b-latest"
+    },
+    {
+      "id": "mistral/mistral-5-0-flash",
+      "provider": "mistral",
+      "model": "mistral-5-0-flash",
+      "name": "Mistral 5.0 Flash",
+      "contextWindow": 1048576,
+      "maxOutput": 256000,
+      "price": {
+        "input": 0.21,
+        "output": 0.6,
+        "cacheRead": 0.025
+      },
+      "features": {
+        "vision": true,
+        "functionCalling": true,
+        "reasoning": true,
+        "promptCaching": true,
+        "webSearch": false
+      },
+      "sourceKey": "mistral/mistral-5-0-flash"
+    },
+    {
+      "id": "mistral/mistral-5-0-nano",
+      "provider": "mistral",
+      "model": "mistral-5-0-nano",
+      "name": "Mistral 5.0 Nano",
+      "contextWindow": 1048576,
+      "maxOutput": 256000,
+      "price": {
+        "input": 0.105,
+        "output": 0.3,
+        "cacheRead": 0.0125
+      },
+      "features": {
+        "vision": true,
+        "functionCalling": true,
+        "reasoning": true,
+        "promptCaching": true,
+        "webSearch": false
+      },
+      "sourceKey": "mistral/mistral-5-0-nano"
+    },
+    {
+      "id": "mistral/mistral-5-flash",
+      "provider": "mistral",
+      "model": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "contextWindow": 1048576,
+      "maxOutput": 256000,
+      "price": {
+        "input": 0.21,
+        "output": 0.6,
+        "cacheRead": 0.025
+      },
+      "features": {
+        "vision": true,
+        "functionCalling": true,
+        "reasoning": true,
+        "promptCaching": true,
+        "webSearch": false
+      },
+      "sourceKey": "mistral/mistral-5-flash",
+      "crossCheck": {
+        "source": "openrouter",
+        "input": 0.084,
+        "output": 0.24,
+        "match": false
+      }
+    },
+    {
+      "id": "mistral/mistral-5-nano",
+      "provider": "mistral",
+      "model": "mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "contextWindow": 1048576,
+      "maxOutput": 256000,
+      "price": {
+        "input": 0.105,
+        "output": 0.3,
+        "cacheRead": 0.0125
+      },
+      "features": {
+        "vision": true,
+        "functionCalling": true,
+        "reasoning": true,
+        "promptCaching": true,
+        "webSearch": false
+      },
+      "sourceKey": "mistral/mistral-5-nano",
+      "crossCheck": {
+        "source": "openrouter",
+        "input": 0.042,
+        "output": 0.12,
+        "match": false
+      }
     },
     {
       "id": "mistral/mistral-code-agent-latest",
@@ -4651,9 +4747,9 @@
       "sourceKey": "zai/glm-4.7",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.4,
-        "output": 1.75,
-        "match": false
+        "input": 0.6,
+        "output": 2.2,
+        "match": true
       }
     },
     {
@@ -4813,8 +4909,8 @@
       "sourceKey": "zai/glm-5.3-flash",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.074,
-        "output": 0.24,
+        "input": 0.042,
+        "output": 0.184,
         "match": false
       }
     },

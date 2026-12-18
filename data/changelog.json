@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-18",
+    "changes": [
+      {
+        "id": "mistral/mistral-5-0-flash",
+        "type": "added"
+      },
+      {
+        "id": "mistral/mistral-5-0-nano",
+        "type": "added"
+      },
+      {
+        "id": "mistral/mistral-5-flash",
+        "type": "added"
+      },
+      {
+        "id": "mistral/mistral-5-nano",
+        "type": "added"
+      }
+    ]
+  },
+  {
     "date": "2026-12-17",
     "changes": [
       {
