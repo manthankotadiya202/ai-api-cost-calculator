@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T12:51:09.816Z",
+  "updatedAt": "2026-12-19T12:15:45.470Z",
   "sources": [
     {
       "id": "litellm",
@@ -822,7 +822,7 @@
       "sourceKey": "deepseek-v4-pro",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.888188,
+        "input": 0.881228,
         "output": 1.5082,
         "match": false
       }
@@ -1160,6 +1160,29 @@
       }
     },
     {
+      "id": "google/gemini-4-helium-eap",
+      "provider": "google",
+      "model": "gemini-4-helium-eap",
+      "name": "Gemini 4 Helium Eap",
+      "contextWindow": 1048576,
+      "maxOutput": 1048576,
+      "price": {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.075,
+        "batchInput": 0.75,
+        "batchOutput": 3.75
+      },
+      "features": {
+        "vision": true,
+        "functionCalling": true,
+        "reasoning": true,
+        "promptCaching": true,
+        "webSearch": true
+      },
+      "sourceKey": "gemini/gemini-4-helium-eap"
+    },
+    {
       "id": "google/gemini-4-hydrogen",
       "provider": "google",
       "model": "gemini-4-hydrogen",
@@ -1283,6 +1306,35 @@
         "webSearch": true
       },
       "sourceKey": "gemini/gemini-flash-lite-latest"
+    },
+    {
+      "id": "google/gemini-helium",
+      "provider": "google",
+      "model": "gemini-helium",
+      "name": "Gemini Helium",
+      "contextWindow": 1048576,
+      "maxOutput": 1048576,
+      "price": {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.075,
+        "batchInput": 0.75,
+        "batchOutput": 3.75
+      },
+      "features": {
+        "vision": true,
+        "functionCalling": true,
+        "reasoning": true,
+        "promptCaching": true,
+        "webSearch": true
+      },
+      "sourceKey": "gemini/gemini-helium",
+      "crossCheck": {
+        "source": "openrouter",
+        "input": 1.5,
+        "output": 7.5,
+        "match": true
+      }
     },
     {
       "id": "google/gemini-omni-1.2-flash",
@@ -4596,13 +4648,7 @@
         "promptCaching": false,
         "webSearch": false
       },
-      "sourceKey": "zai/glm-4.5",
-      "crossCheck": {
-        "source": "openrouter",
-        "input": 0.6,
-        "output": 2.2,
-        "match": true
-      }
+      "sourceKey": "zai/glm-4.5"
     },
     {
       "id": "zai/glm-4.5-air",
@@ -4688,13 +4734,7 @@
         "promptCaching": false,
         "webSearch": false
       },
-      "sourceKey": "zai/glm-4.5v",
-      "crossCheck": {
-        "source": "openrouter",
-        "input": 0.6,
-        "output": 1.8,
-        "match": true
-      }
+      "sourceKey": "zai/glm-4.5v"
     },
     {
       "id": "zai/glm-4.6",
@@ -4747,9 +4787,9 @@
       "sourceKey": "zai/glm-4.7",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.6,
-        "output": 2.2,
-        "match": true
+        "input": 0.4,
+        "output": 1.75,
+        "match": false
       }
     },
     {
@@ -4775,9 +4815,9 @@
       "sourceKey": "zai/glm-5",
       "crossCheck": {
         "source": "openrouter",
-        "input": 1,
-        "output": 3.2,
-        "match": true
+        "input": 0.6,
+        "output": 1.92,
+        "match": false
       }
     },
     {
@@ -4825,9 +4865,9 @@
       "sourceKey": "zai/glm-5.1",
       "crossCheck": {
         "source": "openrouter",
-        "input": 1.4,
-        "output": 4.4,
-        "match": true
+        "input": 0.94,
+        "output": 2.95,
+        "match": false
       }
     },
     {
