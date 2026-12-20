@@ -16,6 +16,9 @@ sources:
   - title: "GPT-Realtime-2.1 mini model page"
     url: "https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini"
     publisher: "OpenAI"
+  - title: "Managing Realtime costs"
+    url: "https://developers.openai.com/docs/guides/realtime-costs"
+    publisher: "OpenAI"
   - title: "API pricing"
     url: "https://developers.openai.com/api/docs/pricing"
     publisher: "OpenAI"
@@ -39,6 +42,8 @@ Per million tokens, from OpenAI's [pricing page](https://developers.openai.com/a
 | Audio output | $12.00 | $20.00 | +67% |
 
 So an app that produces 10 million audio tokens a month goes from **$120 to $200** for the audio, before any input costs.
+
+OpenAI's [Realtime cost guide](https://developers.openai.com/docs/guides/realtime-costs) says model audio uses 1 token per 50 milliseconds, or 1,200 tokens a minute. At $20 per million, a minute of generated speech on `gpt-realtime-2.1-mini` costs about **$0.024**.
 
 `tts-1` ($15 per million characters) and `tts-1-hd` ($30 per million characters) are billed by the character, not the token. OpenAI doesn't publish a conversion, so the fairest test is to run a week of your real text through the new model and read the bill.
 
