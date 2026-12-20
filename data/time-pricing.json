@@ -3,7 +3,7 @@
   "deepseek": {
     "name": "DeepSeek",
     "source": { "title": "DeepSeek API pricing", "url": "https://api-docs.deepseek.com/quick_start/pricing" },
-    "checked": "2026-12-19",
+    "checked": "2026-12-20",
     "peak": {
       "days": [1, 2, 3, 4, 5],
       "windowsUtc": [
