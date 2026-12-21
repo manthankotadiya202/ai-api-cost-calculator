@@ -19,6 +19,7 @@ const TOOLS = [
   { href: "/budget/", emoji: "💰", title: "Budget planner", text: "How many chats, summaries or requests your monthly budget buys." },
   { href: "/agent-cost/", emoji: "🤖", title: "Agent & chatbot cost", text: "The real cost of long chats and tool-using agents, with caching." },
   { href: "/prompt-caching/", emoji: "♻️", title: "Prompt caching calculator", text: "Does caching pay off for your prompt, and which cache lifetime is cheapest?" },
+  { href: "/reasoning-tokens/", emoji: "🧠", title: "Reasoning token cost", text: "What hidden thinking tokens add to your bill, and when a cheaper model costs more." },
   { href: "/cheapest/", emoji: "🏷️", title: "Cheapest model for every job", text: "Rankings for chatbots, coding, documents, translation and more." },
   { href: "/compare/", emoji: "🆚", title: "Head-to-head comparisons", text: "Two popular models compared on price and everyday jobs." },
   { href: "/price-increases/", emoji: "⏰", title: "Upcoming price increases", text: "Announced AI price changes with a countdown and cheaper alternatives." },
