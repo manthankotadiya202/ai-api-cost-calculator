@@ -44,6 +44,7 @@ export function GET() {
     `- [Budget planner](${url("/budget/")}): how many requests a monthly budget buys on each model`,
     `- [Agent and chatbot cost calculator](${url("/agent-cost/")}): real cost of multi-turn chats and tool-using agents, with caching`,
     `- [Prompt caching calculator](${url("/prompt-caching/")}): whether caching a repeated prompt saves money on Claude, GPT and Gemini 4, by cache lifetime and time between requests`,
+    `- [Reasoning token cost calculator](${url("/reasoning-tokens/")}): what hidden thinking tokens add to a bill, and how many thinking tokens a cheaper reasoning model can use before it costs more`,
     `- [Cheapest model for every job](${url("/cheapest/")}): rankings for chatbots, coding, summarizing, long documents, translation, images and reasoning`,
     `- [Head-to-head comparisons](${url("/compare/")}): ${pairs.length} pages comparing popular models on price and everyday job costs`,
     `- [Price changes](${url("/changes/")}): dated history of every price cut, increase, new model and retirement`,

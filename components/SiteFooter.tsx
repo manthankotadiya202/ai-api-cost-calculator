@@ -31,6 +31,7 @@ export const FOOTER_COLUMNS: { title: string; links: { href: string; label: stri
       { href: "/cheapest/", label: "Cheapest model by job" },
       { href: "/providers/", label: "Providers" },
       { href: "/bill-analyzer/", label: "AI bill analyzer" },
+      { href: "/reasoning-tokens/", label: "Reasoning token cost" },
     ],
   },
   {
