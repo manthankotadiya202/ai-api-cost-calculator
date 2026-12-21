@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-21",
+    "changes": [
+      {
+        "id": "google/gemini-4-helium-eap",
+        "type": "added"
+      },
+      {
+        "id": "google/gemini-helium",
+        "type": "added"
+      }
+    ]
+  },
+  {
     "date": "2026-12-18",
     "changes": [
       {
