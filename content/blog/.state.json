@@ -20,7 +20,10 @@
     "https://www.theverge.com/ai-artificial-intelligence/1056516/wikimedia-wikipedia-hardware-costs-ai-bots",
     "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
     "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+    "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+    "https://openai.com/index/voyager"
   ],
   "explained": [
     "google/gemini-omni-1.1-flash",
@@ -29,6 +32,8 @@
     "openai/gpt-6-luna-healthcare",
     "openai/gpt-6.1-terra-healthcare",
     "mistral/mistral-5-0-flash",
-    "mistral/mistral-5-0-nano"
+    "mistral/mistral-5-0-nano",
+    "mistral/mistral-5-flash",
+    "mistral/mistral-5-nano"
   ]
 }
