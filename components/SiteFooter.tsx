@@ -15,8 +15,8 @@ export const FOOTER_COLUMNS: { title: string; links: { href: string; label: stri
     links: [
       { href: "/", label: "AI cost calculator" },
       { href: "/prompt-cost/", label: "Prompt cost checker" },
-      { href: "/token-counter/", label: "Token counter" },
       { href: "/prompt-caching/", label: "Prompt caching savings" },
+      { href: "/long-context-pricing/", label: "Long-context pricing" },
       { href: "/agent-cost/", label: "Agent & chatbot cost" },
       { href: "/subscription-vs-api/", label: "Subscription vs API" },
       { href: "/budget/", label: "Budget planner" },
@@ -50,6 +50,7 @@ export const FOOTER_COLUMNS: { title: string; links: { href: string; label: stri
     links: [
       { href: "/blog/", label: "Blog & guides" },
       { href: "/tools/", label: "All free tools" },
+      { href: "/token-counter/", label: "Token counter" },
       { href: "/quiz/", label: "Guess the AI cost quiz" },
       { href: "/about/", label: "How it works" },
     ],

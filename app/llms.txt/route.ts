@@ -45,6 +45,7 @@ export function GET() {
     `- [Agent and chatbot cost calculator](${url("/agent-cost/")}): real cost of multi-turn chats and tool-using agents, with caching`,
     `- [Prompt caching calculator](${url("/prompt-caching/")}): whether caching a repeated prompt saves money on Claude, GPT and Gemini 4, by cache lifetime and time between requests`,
     `- [Reasoning token cost calculator](${url("/reasoning-tokens/")}): what hidden thinking tokens add to a bill, and how many thinking tokens a cheaper reasoning model can use before it costs more`,
+    `- [Long-context pricing calculator](${url("/long-context-pricing/")}): whether a request is over a model's long-context limit (272K on GPT, 200K on Gemini Pro and Grok, 100K on Claude Haiku 5.5), what the higher rate costs and how many tokens to trim`,
     `- [Cheapest model for every job](${url("/cheapest/")}): rankings for chatbots, coding, summarizing, long documents, translation, images and reasoning`,
     `- [Head-to-head comparisons](${url("/compare/")}): ${pairs.length} pages comparing popular models on price and everyday job costs`,
     `- [Price changes](${url("/changes/")}): dated history of every price cut, increase, new model and retirement`,
