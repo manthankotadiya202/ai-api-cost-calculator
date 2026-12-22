@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T15:29:56.044Z",
+  "updatedAt": "2026-12-22T14:07:02.088Z",
   "sources": [
     {
       "id": "litellm",
@@ -274,7 +274,9 @@
         "input": 10,
         "output": 50,
         "cacheRead": 1,
-        "cacheWrite": 12.5
+        "cacheWrite": 12.5,
+        "batchInput": 5,
+        "batchOutput": 25
       },
       "features": {
         "vision": true,
@@ -467,6 +469,36 @@
       }
     },
     {
+      "id": "anthropic/claude-opus-5-6",
+      "provider": "anthropic",
+      "model": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "price": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 5,
+        "batchInput": 2,
+        "batchOutput": 10
+      },
+      "features": {
+        "vision": true,
+        "functionCalling": true,
+        "reasoning": true,
+        "promptCaching": true,
+        "webSearch": true
+      },
+      "sourceKey": "claude-opus-5-6",
+      "crossCheck": {
+        "source": "openrouter",
+        "input": 4,
+        "output": 20,
+        "match": true
+      }
+    },
+    {
       "id": "anthropic/claude-sonnet-4-6",
       "provider": "anthropic",
       "model": "claude-sonnet-4-6",
@@ -549,6 +581,36 @@
         "webSearch": true
       },
       "sourceKey": "claude-sonnet-5-5",
+      "crossCheck": {
+        "source": "openrouter",
+        "input": 2,
+        "output": 10,
+        "match": true
+      }
+    },
+    {
+      "id": "anthropic/claude-sonnet-5-6",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "price": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5,
+        "batchInput": 1,
+        "batchOutput": 5
+      },
+      "features": {
+        "vision": true,
+        "functionCalling": true,
+        "reasoning": true,
+        "promptCaching": true,
+        "webSearch": true
+      },
+      "sourceKey": "claude-sonnet-5-6",
       "crossCheck": {
         "source": "openrouter",
         "input": 2,
@@ -1160,29 +1222,6 @@
       }
     },
     {
-      "id": "google/gemini-4-helium-eap",
-      "provider": "google",
-      "model": "gemini-4-helium-eap",
-      "name": "Gemini 4 Helium Eap",
-      "contextWindow": 1048576,
-      "maxOutput": 1048576,
-      "price": {
-        "input": 1.5,
-        "output": 7.5,
-        "cacheRead": 0.075,
-        "batchInput": 0.75,
-        "batchOutput": 3.75
-      },
-      "features": {
-        "vision": true,
-        "functionCalling": true,
-        "reasoning": true,
-        "promptCaching": true,
-        "webSearch": true
-      },
-      "sourceKey": "gemini/gemini-4-helium-eap"
-    },
-    {
       "id": "google/gemini-4-hydrogen",
       "provider": "google",
       "model": "gemini-4-hydrogen",
@@ -1250,7 +1289,9 @@
       "price": {
         "input": 0.3,
         "output": 2.5,
-        "cacheRead": 0.03
+        "cacheRead": 0.03,
+        "batchInput": 0.15,
+        "batchOutput": 1.25
       },
       "features": {
         "vision": true,
@@ -1345,7 +1386,9 @@
       "maxOutput": 65536,
       "price": {
         "input": 1.5,
-        "output": 9
+        "output": 9,
+        "batchInput": 0.75,
+        "batchOutput": 4.5
       },
       "features": {
         "vision": true,
@@ -1400,7 +1443,9 @@
       "maxOutput": 65536,
       "price": {
         "input": 1.5,
-        "output": 9
+        "output": 9,
+        "batchInput": 0.75,
+        "batchOutput": 4.5
       },
       "features": {
         "vision": true,
@@ -1581,9 +1626,9 @@
       "sourceKey": "minimax/MiniMax-M3.1-Flash",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.075,
-        "output": 0.3,
-        "match": false
+        "input": 0.15,
+        "output": 0.6,
+        "match": true
       }
     },
     {
@@ -1596,7 +1641,9 @@
       "price": {
         "input": 0.3,
         "output": 0.9,
-        "cacheRead": 0.03
+        "cacheRead": 0.03,
+        "batchInput": 0.15,
+        "batchOutput": 0.45
       },
       "features": {
         "vision": false,
@@ -1618,7 +1665,9 @@
       "price": {
         "input": 0.25,
         "output": 0.25,
-        "cacheRead": 0.025
+        "cacheRead": 0.025,
+        "batchInput": 0.125,
+        "batchOutput": 0.125
       },
       "features": {
         "vision": false,
@@ -1639,7 +1688,9 @@
       "price": {
         "input": 0.2,
         "output": 0.2,
-        "cacheRead": 0.02
+        "cacheRead": 0.02,
+        "batchInput": 0.1,
+        "batchOutput": 0.1
       },
       "features": {
         "vision": true,
@@ -1660,7 +1711,9 @@
       "price": {
         "input": 0.2,
         "output": 0.2,
-        "cacheRead": 0.02
+        "cacheRead": 0.02,
+        "batchInput": 0.1,
+        "batchOutput": 0.1
       },
       "features": {
         "vision": true,
@@ -1681,7 +1734,9 @@
       "price": {
         "input": 0.1,
         "output": 0.1,
-        "cacheRead": 0.01
+        "cacheRead": 0.01,
+        "batchInput": 0.05,
+        "batchOutput": 0.05
       },
       "features": {
         "vision": true,
@@ -1702,7 +1757,9 @@
       "price": {
         "input": 0.15,
         "output": 0.15,
-        "cacheRead": 0.015
+        "cacheRead": 0.015,
+        "batchInput": 0.075,
+        "batchOutput": 0.075
       },
       "features": {
         "vision": true,
@@ -1723,7 +1780,9 @@
       "price": {
         "input": 0.1,
         "output": 0.1,
-        "cacheRead": 0.01
+        "cacheRead": 0.01,
+        "batchInput": 0.05,
+        "batchOutput": 0.05
       },
       "features": {
         "vision": true,
@@ -1744,7 +1803,9 @@
       "price": {
         "input": 0.15,
         "output": 0.15,
-        "cacheRead": 0.015
+        "cacheRead": 0.015,
+        "batchInput": 0.075,
+        "batchOutput": 0.075
       },
       "features": {
         "vision": true,
@@ -1765,7 +1826,9 @@
       "price": {
         "input": 0.21,
         "output": 0.6,
-        "cacheRead": 0.025
+        "cacheRead": 0.025,
+        "batchInput": 0.105,
+        "batchOutput": 0.3
       },
       "features": {
         "vision": true,
@@ -1786,7 +1849,9 @@
       "price": {
         "input": 0.105,
         "output": 0.3,
-        "cacheRead": 0.0125
+        "cacheRead": 0.0125,
+        "batchInput": 0.0525,
+        "batchOutput": 0.15
       },
       "features": {
         "vision": true,
@@ -1807,7 +1872,9 @@
       "price": {
         "input": 0.21,
         "output": 0.6,
-        "cacheRead": 0.025
+        "cacheRead": 0.025,
+        "batchInput": 0.105,
+        "batchOutput": 0.3
       },
       "features": {
         "vision": true,
@@ -1834,7 +1901,9 @@
       "price": {
         "input": 0.105,
         "output": 0.3,
-        "cacheRead": 0.0125
+        "cacheRead": 0.0125,
+        "batchInput": 0.0525,
+        "batchOutput": 0.15
       },
       "features": {
         "vision": true,
@@ -1861,7 +1930,9 @@
       "price": {
         "input": 0.4,
         "output": 2,
-        "cacheRead": 0.04
+        "cacheRead": 0.04,
+        "batchInput": 0.2,
+        "batchOutput": 1
       },
       "features": {
         "vision": false,
@@ -1882,7 +1953,9 @@
       "price": {
         "input": 0.3,
         "output": 0.9,
-        "cacheRead": 0.03
+        "cacheRead": 0.03,
+        "batchInput": 0.15,
+        "batchOutput": 0.45
       },
       "features": {
         "vision": false,
@@ -1904,7 +1977,9 @@
       "price": {
         "input": 0.3,
         "output": 0.9,
-        "cacheRead": 0.03
+        "cacheRead": 0.03,
+        "batchInput": 0.15,
+        "batchOutput": 0.45
       },
       "features": {
         "vision": false,
@@ -1926,7 +2001,9 @@
       "price": {
         "input": 0.5,
         "output": 1.5,
-        "cacheRead": 0.05
+        "cacheRead": 0.05,
+        "batchInput": 0.25,
+        "batchOutput": 0.75
       },
       "features": {
         "vision": true,
@@ -1954,7 +2031,9 @@
       "price": {
         "input": 0.5,
         "output": 1.5,
-        "cacheRead": 0.05
+        "cacheRead": 0.05,
+        "batchInput": 0.25,
+        "batchOutput": 0.75
       },
       "features": {
         "vision": true,
@@ -1975,7 +2054,9 @@
       "price": {
         "input": 0.7,
         "output": 2.1,
-        "cacheRead": 0.07
+        "cacheRead": 0.07,
+        "batchInput": 0.35,
+        "batchOutput": 1.05
       },
       "features": {
         "vision": true,
@@ -1996,7 +2077,9 @@
       "price": {
         "input": 0.7,
         "output": 2.1,
-        "cacheRead": 0.07
+        "cacheRead": 0.07,
+        "batchInput": 0.35,
+        "batchOutput": 1.05
       },
       "features": {
         "vision": true,
@@ -2023,7 +2106,9 @@
       "price": {
         "input": 0.7,
         "output": 2.1,
-        "cacheRead": 0.07
+        "cacheRead": 0.07,
+        "batchInput": 0.35,
+        "batchOutput": 1.05
       },
       "features": {
         "vision": true,
@@ -2044,7 +2129,9 @@
       "price": {
         "input": 1.5,
         "output": 7.5,
-        "cacheRead": 0.15
+        "cacheRead": 0.15,
+        "batchInput": 0.75,
+        "batchOutput": 3.75
       },
       "features": {
         "vision": true,
@@ -2066,7 +2153,9 @@
       "price": {
         "input": 1.5,
         "output": 7.5,
-        "cacheRead": 0.15
+        "cacheRead": 0.15,
+        "batchInput": 0.75,
+        "batchOutput": 3.75
       },
       "features": {
         "vision": true,
@@ -2088,7 +2177,9 @@
       "price": {
         "input": 1.5,
         "output": 7.5,
-        "cacheRead": 0.15
+        "cacheRead": 0.15,
+        "batchInput": 0.75,
+        "batchOutput": 3.75
       },
       "features": {
         "vision": true,
@@ -2116,7 +2207,9 @@
       "price": {
         "input": 0.1,
         "output": 0.3,
-        "cacheRead": 0.01
+        "cacheRead": 0.01,
+        "batchInput": 0.05,
+        "batchOutput": 0.15
       },
       "features": {
         "vision": false,
@@ -2143,7 +2236,9 @@
       "price": {
         "input": 0.15,
         "output": 0.6,
-        "cacheRead": 0.015
+        "cacheRead": 0.015,
+        "batchInput": 0.075,
+        "batchOutput": 0.3
       },
       "features": {
         "vision": true,
@@ -2164,7 +2259,9 @@
       "price": {
         "input": 0.25,
         "output": 0.25,
-        "cacheRead": 0.025
+        "cacheRead": 0.025,
+        "batchInput": 0.125,
+        "batchOutput": 0.125
       },
       "features": {
         "vision": false,
@@ -2185,7 +2282,9 @@
       "price": {
         "input": 0.15,
         "output": 0.6,
-        "cacheRead": 0.015
+        "cacheRead": 0.015,
+        "batchInput": 0.075,
+        "batchOutput": 0.3
       },
       "features": {
         "vision": true,
@@ -2206,7 +2305,9 @@
       "price": {
         "input": 1.5,
         "output": 7.5,
-        "cacheRead": 0.15
+        "cacheRead": 0.15,
+        "batchInput": 0.75,
+        "batchOutput": 3.75
       },
       "features": {
         "vision": true,
@@ -2228,7 +2329,9 @@
       "price": {
         "input": 1.5,
         "output": 7.5,
-        "cacheRead": 0.15
+        "cacheRead": 0.15,
+        "batchInput": 0.75,
+        "batchOutput": 3.75
       },
       "features": {
         "vision": true,
@@ -2382,7 +2485,9 @@
       "price": {
         "input": 5,
         "output": 30,
-        "cacheRead": 0.5
+        "cacheRead": 0.5,
+        "batchInput": 2.5,
+        "batchOutput": 15
       },
       "features": {
         "vision": true,
@@ -2579,7 +2684,9 @@
       "price": {
         "input": 1.25,
         "output": 10,
-        "cacheRead": 0.125
+        "cacheRead": 0.125,
+        "batchInput": 0.625,
+        "batchOutput": 5
       },
       "features": {
         "vision": true,
@@ -2687,7 +2794,9 @@
       "price": {
         "input": 1.75,
         "output": 14,
-        "cacheRead": 0.175
+        "cacheRead": 0.175,
+        "batchInput": 0.875,
+        "batchOutput": 7
       },
       "features": {
         "vision": true,
@@ -2875,7 +2984,9 @@
       "price": {
         "input": 12.5,
         "output": 75,
-        "cacheRead": 1.25
+        "cacheRead": 1.25,
+        "batchInput": 6.25,
+        "batchOutput": 37.5
       },
       "features": {
         "vision": false,
@@ -2894,7 +3005,9 @@
       "price": {
         "input": 12.5,
         "output": 75,
-        "cacheRead": 1.25
+        "cacheRead": 1.25,
+        "batchInput": 6.25,
+        "batchOutput": 37.5
       },
       "features": {
         "vision": false,
@@ -3577,6 +3690,40 @@
       "sourceKey": "gpt-6.2-astra-law"
     },
     {
+      "id": "openai/gpt-6.2-cyber",
+      "provider": "openai",
+      "model": "gpt-6.2-cyber",
+      "name": "GPT-6.2 cyber",
+      "contextWindow": 922000,
+      "maxOutput": 128000,
+      "price": {
+        "input": 40,
+        "output": 200,
+        "cacheRead": 2,
+        "cacheWrite": 50
+      },
+      "longContext": {
+        "threshold": 272000,
+        "input": 80,
+        "output": 300,
+        "cacheRead": 4
+      },
+      "features": {
+        "vision": false,
+        "functionCalling": false,
+        "reasoning": true,
+        "promptCaching": true,
+        "webSearch": false
+      },
+      "sourceKey": "gpt-6.2-cyber",
+      "crossCheck": {
+        "source": "openrouter",
+        "input": 40,
+        "output": 200,
+        "match": true
+      }
+    },
+    {
       "id": "openai/gpt-6.2-sol",
       "provider": "openai",
       "model": "gpt-6.2-sol",
@@ -3698,6 +3845,34 @@
       "sourceKey": "gpt-6.3-astra-healthcare"
     },
     {
+      "id": "openai/gpt-6.3-astra-law",
+      "provider": "openai",
+      "model": "gpt-6.3-astra-law",
+      "name": "GPT-6.3 astra law",
+      "contextWindow": 922000,
+      "maxOutput": 128000,
+      "price": {
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.4,
+        "cacheWrite": 10
+      },
+      "longContext": {
+        "threshold": 272000,
+        "input": 16,
+        "output": 60,
+        "cacheRead": 0.8
+      },
+      "features": {
+        "vision": true,
+        "functionCalling": true,
+        "reasoning": true,
+        "promptCaching": true,
+        "webSearch": true
+      },
+      "sourceKey": "gpt-6.3-astra-law"
+    },
+    {
       "id": "openai/gpt-daybreak-blue-latest",
       "provider": "openai",
       "model": "gpt-daybreak-blue-latest",
@@ -3761,7 +3936,9 @@
       "price": {
         "input": 5,
         "output": 25,
-        "cacheRead": 0.5
+        "cacheRead": 0.5,
+        "batchInput": 2.5,
+        "batchOutput": 12.5
       },
       "features": {
         "vision": false,
@@ -3780,7 +3957,9 @@
       "price": {
         "input": 5,
         "output": 25,
-        "cacheRead": 0.5
+        "cacheRead": 0.5,
+        "batchInput": 2.5,
+        "batchOutput": 12.5
       },
       "features": {
         "vision": false,
@@ -4949,8 +5128,8 @@
       "sourceKey": "zai/glm-5.3-flash",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.042,
-        "output": 0.184,
+        "input": 0.11,
+        "output": 0.6,
         "match": false
       }
     },
