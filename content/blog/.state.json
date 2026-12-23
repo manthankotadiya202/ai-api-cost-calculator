@@ -23,7 +23,10 @@
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
     "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
     "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
-    "https://openai.com/index/voyager"
+    "https://openai.com/index/voyager",
+    "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+    "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+    "https://openai.com/index/chatgpt-financial-services-updates"
   ],
   "explained": [
     "google/gemini-omni-1.1-flash",
@@ -34,6 +37,8 @@
     "mistral/mistral-5-0-flash",
     "mistral/mistral-5-0-nano",
     "mistral/mistral-5-flash",
-    "mistral/mistral-5-nano"
+    "mistral/mistral-5-nano",
+    "anthropic/claude-opus-5-6",
+    "anthropic/claude-sonnet-5-6"
   ]
 }
