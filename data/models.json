@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T14:07:02.088Z",
+  "updatedAt": "2026-12-23T13:53:20.008Z",
   "sources": [
     {
       "id": "litellm",
@@ -2448,8 +2448,8 @@
       "sourceKey": "moonshot/kimi-k3.1-pro",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.2298,
-        "output": 8.991,
+        "input": 0.3,
+        "output": 8,
         "match": false
       }
     },
@@ -3183,9 +3183,9 @@
       "sourceKey": "gpt-5.6-sol",
       "crossCheck": {
         "source": "openrouter",
-        "input": 5,
-        "output": 30,
-        "match": true
+        "input": 5.5,
+        "output": 33,
+        "match": false
       }
     },
     {
@@ -5128,8 +5128,8 @@
       "sourceKey": "zai/glm-5.3-flash",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.11,
-        "output": 0.6,
+        "input": 0.075,
+        "output": 0.25,
         "match": false
       }
     },
