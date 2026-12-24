@@ -19,7 +19,7 @@ export const FOOTER_COLUMNS: { title: string; links: { href: string; label: stri
       { href: "/long-context-pricing/", label: "Long-context pricing" },
       { href: "/agent-cost/", label: "Agent & chatbot cost" },
       { href: "/subscription-vs-api/", label: "Subscription vs API" },
-      { href: "/budget/", label: "Budget planner" },
+      { href: "/fast-mode-cost/", label: "Fast mode cost" },
     ],
   },
   {
