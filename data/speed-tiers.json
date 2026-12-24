@@ -1,0 +1,98 @@
+{
+  "_note": "Paid speed tiers (OpenAI Fast and Ultrafast mode, Claude fast mode). Each is a multiplier on the model's standard prices, applied to input, cached input and output, at the same context length. Checked by hand against the provider's own pages. A change entry is an announced future multiplier.",
+  "checked": "2026-12-24",
+  "tiers": {
+    "openai-fast": {
+      "label": "Fast mode",
+      "provider": "openai",
+      "how": "service_tier: \"fast\"",
+      "sources": [
+        { "title": "OpenAI Fast mode guide", "url": "https://developers.openai.com/api/docs/guides/fast-mode" },
+        { "title": "OpenAI API pricing", "url": "https://developers.openai.com/api/docs/pricing" }
+      ]
+    },
+    "openai-ultrafast": {
+      "label": "Ultrafast mode",
+      "provider": "openai",
+      "how": "service_tier: \"ultrafast\"",
+      "sources": [
+        { "title": "OpenAI Ultrafast mode guide", "url": "https://developers.openai.com/api/docs/guides/ultrafast-mode" },
+        { "title": "OpenAI API pricing", "url": "https://developers.openai.com/api/docs/pricing" }
+      ]
+    },
+    "anthropic-fast": {
+      "label": "Fast mode",
+      "provider": "anthropic",
+      "how": "speed: \"fast\"",
+      "speedup": 2.5,
+      "speedNote": "Anthropic says fast mode gives up to 2.5x higher output tokens per second. Time to the first token doesn't change.",
+      "sources": [
+        { "title": "Claude fast mode docs", "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode" },
+        { "title": "Claude API pricing", "url": "https://platform.claude.com/docs/en/about-claude/pricing" }
+      ]
+    }
+  },
+  "models": [
+    {
+      "id": "openai/gpt-6.3-astra",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "tiers": [{ "tier": "openai-fast", "multiplier": 2 }]
+    },
+    {
+      "id": "openai/gpt-6.2-astra",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "tiers": [
+        { "tier": "openai-fast", "multiplier": 2 },
+        { "tier": "openai-ultrafast", "multiplier": 3, "change": { "date": "2027-03-01", "multiplier": 6 } }
+      ]
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "tiers": [
+        { "tier": "openai-fast", "multiplier": 2 },
+        { "tier": "openai-ultrafast", "multiplier": 3, "change": { "date": "2027-03-01", "multiplier": 6 } }
+      ]
+    },
+    {
+      "id": "openai/gpt-6.1-sol",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+      "tiers": [
+        { "tier": "openai-fast", "multiplier": 2 },
+        { "tier": "openai-ultrafast", "multiplier": 6 }
+      ]
+    },
+    {
+      "id": "openai/gpt-6-astra",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+      "tiers": [{ "tier": "openai-fast", "multiplier": 2 }]
+    },
+    {
+      "id": "anthropic/claude-opus-5-5",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+      "tiers": [{ "tier": "anthropic-fast", "multiplier": 2 }]
+    },
+    {
+      "id": "anthropic/claude-opus-5-6",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+      "note": "Fast mode for Opus 5.6 is on Claude Models on Google Cloud only, not the Claude API.",
+      "tiers": [{ "tier": "anthropic-fast", "multiplier": 2 }]
+    },
+    {
+      "id": "anthropic/claude-fable-5-2",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+      "tiers": [{ "tier": "anthropic-fast", "multiplier": 2 }]
+    },
+    {
+      "id": "anthropic/claude-mythos-5-2",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+      "tiers": [{ "tier": "anthropic-fast", "multiplier": 2 }]
+    },
+    {
+      "id": "anthropic/claude-opus-5",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+      "note": "Research preview: ask your Anthropic account manager for access.",
+      "tiers": [{ "tier": "anthropic-fast", "multiplier": 2 }]
+    }
+  ]
+}
