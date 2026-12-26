@@ -26,7 +26,10 @@
     "https://openai.com/index/voyager",
     "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
     "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-    "https://openai.com/index/chatgpt-financial-services-updates"
+    "https://openai.com/index/chatgpt-financial-services-updates",
+    "https://news.ycombinator.com/item?id=51050528",
+    "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
+    "https://twitter.com/_sholtodouglas/status/2136543791209455758"
   ],
   "explained": [
     "google/gemini-omni-1.1-flash",
@@ -39,6 +42,8 @@
     "mistral/mistral-5-flash",
     "mistral/mistral-5-nano",
     "anthropic/claude-opus-5-6",
-    "anthropic/claude-sonnet-5-6"
+    "anthropic/claude-sonnet-5-6",
+    "openai/gpt-6.2-cyber",
+    "openai/gpt-6.3-astra-law"
   ]
 }
