@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T13:53:20.008Z",
+  "updatedAt": "2026-12-26T13:10:45.937Z",
   "sources": [
     {
       "id": "litellm",
@@ -127,7 +127,7 @@
         "functionCalling": true,
         "reasoning": true,
         "promptCaching": true,
-        "webSearch": false
+        "webSearch": true
       },
       "sourceKey": "claude-haiku-4-5",
       "crossCheck": {
@@ -884,8 +884,8 @@
       "sourceKey": "deepseek-v4-pro",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.888188,
-        "output": 1.5082,
+        "input": 0.89,
+        "output": 1.5069,
         "match": false
       }
     },
@@ -1636,7 +1636,7 @@
       "provider": "mistral",
       "model": "codestral-latest",
       "name": "Codestral Latest",
-      "contextWindow": 128000,
+      "contextWindow": 256000,
       "maxOutput": 128000,
       "price": {
         "input": 0.3,
@@ -1775,7 +1775,7 @@
       "provider": "mistral",
       "model": "ministral-3b-latest",
       "name": "Ministral 3B Latest",
-      "contextWindow": 262144,
+      "contextWindow": 131072,
       "maxOutput": 131072,
       "price": {
         "input": 0.1,
@@ -1948,7 +1948,7 @@
       "provider": "mistral",
       "model": "mistral-code-fim-latest",
       "name": "Mistral Code Fim Latest",
-      "contextWindow": 128000,
+      "contextWindow": 256000,
       "maxOutput": 128000,
       "price": {
         "input": 0.3,
@@ -1972,7 +1972,7 @@
       "provider": "mistral",
       "model": "mistral-code-latest",
       "name": "Mistral Code Latest",
-      "contextWindow": 128000,
+      "contextWindow": 256000,
       "maxOutput": 128000,
       "price": {
         "input": 0.3,
@@ -2050,7 +2050,7 @@
       "model": "mistral-large-4",
       "name": "Mistral Large 4",
       "contextWindow": 1048576,
-      "maxOutput": 1048576,
+      "maxOutput": 262144,
       "price": {
         "input": 0.7,
         "output": 2.1,
@@ -2073,7 +2073,7 @@
       "model": "mistral-large-4-0",
       "name": "Mistral Large 4.0",
       "contextWindow": 1048576,
-      "maxOutput": 1048576,
+      "maxOutput": 262144,
       "price": {
         "input": 0.7,
         "output": 2.1,
@@ -2102,7 +2102,7 @@
       "model": "mistral-large-latest",
       "name": "Mistral Large Latest",
       "contextWindow": 1048576,
-      "maxOutput": 1048576,
+      "maxOutput": 262144,
       "price": {
         "input": 0.7,
         "output": 2.1,
@@ -5100,8 +5100,8 @@
       "sourceKey": "zai/glm-5.3",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.0774,
-        "output": 1.554,
+        "input": 0.45,
+        "output": 2,
         "match": false
       }
     },
