@@ -62,7 +62,7 @@
           "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions"
         }
       ],
-      "checked": "2026-12-25"
+      "checked": "2026-12-26"
     },
     {
       "id": "gemini-4-2026-12",
@@ -111,7 +111,7 @@
           "url": "https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004"
         }
       ],
-      "checked": "2026-12-25"
+      "checked": "2026-12-26"
     }
   ]
 }

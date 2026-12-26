@@ -2,14 +2,14 @@
   "_note": "Model shutdown dates and automatic reroutes, checked by hand against each provider's own page. 'stops' means requests fail from the date; 'reroutes' means the old name still answers, but another model replies (date null = already happening, no date published). 'to' is the provider's own suggested replacement. 'checked' is the date of the page version that was read.",
   "sources": {
     "openai": {"platform": "OpenAI API", "provider": "openai", "title": "OpenAI deprecations", "url": "https://developers.openai.com/api/docs/deprecations", "checked": "2026-12-25"},
-    "anthropic": {"platform": "Claude API", "provider": "anthropic", "title": "Claude model deprecations", "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations", "checked": "2026-12-25"},
+    "anthropic": {"platform": "Claude API", "provider": "anthropic", "title": "Claude model deprecations", "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations", "checked": "2026-12-26"},
     "gemini": {"platform": "Gemini API", "provider": "google", "title": "Gemini deprecations", "url": "https://ai.google.dev/gemini-api/docs/deprecations", "checked": "2026-11-02"},
     "gemini-forum": {"platform": "Gemini API", "provider": "google", "title": "Google staff reply on Gemini 2.5 Pro", "url": "https://discuss.ai.google.dev/t/gemini-2-5-pro-is-routing-to-gemini-flash-3-8/208113", "checked": "2026-12-17"},
     "gemini-argon": {"platform": "Gemini API", "provider": "google", "title": "What's new in Gemini 4 Carbon", "url": "https://aistudio.google.com/docs/whats-new-gemini-4-carbon", "checked": "2026-12-17"},
     "google-cloud": {"platform": "Google Cloud", "provider": "google", "title": "Google Cloud model versions", "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions", "checked": "2026-12-17"},
     "mistral": {"platform": "Mistral API", "provider": "mistral", "title": "Mistral models", "url": "https://docs.mistral.ai/models", "checked": "2026-12-25"},
     "cohere": {"platform": "Cohere API", "provider": "cohere", "title": "Cohere deprecations", "url": "https://docs.cohere.com/docs/deprecations", "checked": "2026-12-17"},
-    "deepseek": {"platform": "DeepSeek API", "provider": "deepseek", "title": "DeepSeek models and pricing", "url": "https://api-docs.deepseek.com/quick_start/pricing", "checked": "2026-12-24"},
+    "deepseek": {"platform": "DeepSeek API", "provider": "deepseek", "title": "DeepSeek models and pricing", "url": "https://api-docs.deepseek.com/quick_start/pricing", "checked": "2026-12-25"},
     "kimi": {"platform": "Kimi API", "provider": "moonshot", "title": "Kimi inference pricing", "url": "https://platform.kimi.ai/docs/pricing/chat", "checked": "2026-12-25"}
   },
   "models": [
