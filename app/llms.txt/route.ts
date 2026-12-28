@@ -46,6 +46,7 @@ export function GET() {
     `- [Prompt caching calculator](${url("/prompt-caching/")}): whether caching a repeated prompt saves money on Claude, GPT and Gemini 4, by cache lifetime and time between requests`,
     `- [Reasoning token cost calculator](${url("/reasoning-tokens/")}): what hidden thinking tokens add to a bill, and how many thinking tokens a cheaper reasoning model can use before it costs more`,
     `- [Long-context pricing calculator](${url("/long-context-pricing/")}): whether a request is over a model's long-context limit (272K on GPT, 200K on Gemini Pro and Grok, 100K on Claude Haiku 5.5), what the higher rate costs and how many tokens to trim`,
+    `- [Claude tokenizer cost calculator](${url("/claude-tokenizer-cost/")}): what moving from Claude Opus 4.5, Opus 4.6, Sonnet 4.6 or Haiku 4.5 to a Claude 4.7-or-later model really costs, given that the newer tokenizer counts the same text as about 30% (up to about 35%) more tokens, with the break-even token growth`,
     `- [Fast mode cost calculator](${url("/fast-mode-cost/")}): what OpenAI Fast and Ultrafast mode and Claude fast mode (2x to 6x the standard price) add to a monthly bill, the Ultrafast change to 6x on GPT-6.2 Astra and Sol from March 1, 2027, and the cost of each hour of waiting saved`,
     `- [Cheapest model for every job](${url("/cheapest/")}): rankings for chatbots, coding, summarizing, long documents, translation, images and reasoning`,
     `- [Head-to-head comparisons](${url("/compare/")}): ${pairs.length} pages comparing popular models on price and everyday job costs`,
