@@ -51,6 +51,7 @@ export const FOOTER_COLUMNS: { title: string; links: { href: string; label: stri
       { href: "/blog/", label: "Blog & guides" },
       { href: "/tools/", label: "All free tools" },
       { href: "/token-counter/", label: "Token counter" },
+      { href: "/claude-tokenizer-cost/", label: "Claude tokenizer cost" },
       { href: "/quiz/", label: "Guess the AI cost quiz" },
       { href: "/about/", label: "How it works" },
     ],
