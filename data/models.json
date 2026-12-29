@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T13:24:21.821Z",
+  "updatedAt": "2026-12-29T15:04:40.908Z",
   "sources": [
     {
       "id": "litellm",
@@ -1626,9 +1626,9 @@
       "sourceKey": "minimax/MiniMax-M3.1-Flash",
       "crossCheck": {
         "source": "openrouter",
-        "input": 0.15,
-        "output": 0.6,
-        "match": true
+        "input": 0.075,
+        "output": 0.3,
+        "match": false
       }
     },
     {
