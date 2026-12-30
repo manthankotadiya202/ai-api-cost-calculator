@@ -151,3 +151,9 @@ Every build copies the data to `/data/models.json`, `/data/changelog.json` and `
 Check it: `https://aicostpertoken.com/api/alerts/status` should say `{"enabled":true}`. Sign up with your own address and confirm.
 
 **How sending works:** a daily cron (14:07 UTC) compares the live `changelog.json` with the date it last emailed about. The first run only records today's date, so nobody gets emails about old history. Resend's free plan sends 100 emails a day and 3,000 a month; upgrade when the list outgrows that.
+
+## License
+
+The code is released under the [MIT License](LICENSE), © 2026 Manthan Kotadiya.
+
+Price data comes from third-party sources listed above, which keep their own licenses (LiteLLM's price list is MIT-licensed). Model and company names are trademarks of their owners.
