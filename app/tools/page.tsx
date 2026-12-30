@@ -16,6 +16,7 @@ const TOOLS = [
   { href: "/prompt-cost/", emoji: "✍️", title: "Prompt cost checker", text: "Paste your real prompt and reply. Cost per request on every model." },
   { href: "/token-counter/", emoji: "🔢", title: "Token counter", text: "Paste text to count tokens and see what it costs to send." },
   { href: "/subscription-vs-api/", emoji: "⚖️", title: "Subscription vs API", text: "Is ChatGPT Plus, Claude Pro or Gemini cheaper than paying per token?" },
+  { href: "/cost-per-user/", emoji: "👥", title: "AI cost per user", text: "What each user costs you in tokens, your margin, and the price or cap that protects it." },
   { href: "/budget/", emoji: "💰", title: "Budget planner", text: "How many chats, summaries or requests your monthly budget buys." },
   { href: "/agent-cost/", emoji: "🤖", title: "Agent & chatbot cost", text: "The real cost of long chats and tool-using agents, with caching." },
   { href: "/prompt-caching/", emoji: "♻️", title: "Prompt caching calculator", text: "Does caching pay off for your prompt, and which cache lifetime is cheapest?" },
