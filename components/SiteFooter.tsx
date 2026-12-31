@@ -16,7 +16,7 @@ export const FOOTER_COLUMNS: { title: string; links: { href: string; label: stri
       { href: "/", label: "AI cost calculator" },
       { href: "/prompt-cost/", label: "Prompt cost checker" },
       { href: "/prompt-caching/", label: "Prompt caching savings" },
-      { href: "/long-context-pricing/", label: "Long-context pricing" },
+      { href: "/batch-api-savings/", label: "Batch API savings" },
       { href: "/agent-cost/", label: "Agent & chatbot cost" },
       { href: "/subscription-vs-api/", label: "Subscription vs API" },
       { href: "/cost-per-user/", label: "AI cost per user" },

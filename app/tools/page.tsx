@@ -21,6 +21,7 @@ const TOOLS = [
   { href: "/agent-cost/", emoji: "🤖", title: "Agent & chatbot cost", text: "The real cost of long chats and tool-using agents, with caching." },
   { href: "/prompt-caching/", emoji: "♻️", title: "Prompt caching calculator", text: "Does caching pay off for your prompt, and which cache lifetime is cheapest?" },
   { href: "/reasoning-tokens/", emoji: "🧠", title: "Reasoning token cost", text: "What hidden thinking tokens add to your bill, and when a cheaper model costs more." },
+  { href: "/batch-api-savings/", emoji: "📦", title: "Batch API savings", text: "What sending work that can wait through the batch API saves, and each provider's real discount." },
   { href: "/fast-mode-cost/", emoji: "⚡", title: "Fast mode cost", text: "What OpenAI Ultrafast or Claude fast mode adds to your bill, and what each hour saved costs." },
   { href: "/long-context-pricing/", emoji: "📏", title: "Long-context pricing", text: "Is your prompt over the 272K or 200K limit where the whole request costs more?" },
   { href: "/claude-tokenizer-cost/", emoji: "🔤", title: "Claude tokenizer cost", text: "Newer Claude models count about 30% more tokens. See if the switch really saves." },
