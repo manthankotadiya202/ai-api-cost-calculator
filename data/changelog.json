@@ -1,5 +1,166 @@
 [
   {
+    "date": "2027-01-02",
+    "changes": [
+      {
+        "id": "google/gemini-3.6-flash",
+        "type": "price",
+        "field": "input",
+        "from": 0.75,
+        "to": 1.5
+      },
+      {
+        "id": "google/gemini-3.6-flash",
+        "type": "price",
+        "field": "output",
+        "from": 3.75,
+        "to": 7.5
+      },
+      {
+        "id": "google/gemini-3.6-flash",
+        "type": "price",
+        "field": "cacheRead",
+        "from": 0.075,
+        "to": 0.15
+      },
+      {
+        "id": "google/gemini-3.6-flash",
+        "type": "price",
+        "field": "batchInput",
+        "from": 0.375,
+        "to": 0.75
+      },
+      {
+        "id": "google/gemini-3.6-flash",
+        "type": "price",
+        "field": "batchOutput",
+        "from": 1.875,
+        "to": 3.75
+      },
+      {
+        "id": "google/gemini-3.7-flash",
+        "type": "price",
+        "field": "input",
+        "from": 0.75,
+        "to": 1.5
+      },
+      {
+        "id": "google/gemini-3.7-flash",
+        "type": "price",
+        "field": "output",
+        "from": 3.75,
+        "to": 7.5
+      },
+      {
+        "id": "google/gemini-3.7-flash",
+        "type": "price",
+        "field": "cacheRead",
+        "from": 0.075,
+        "to": 0.15
+      },
+      {
+        "id": "google/gemini-3.7-flash",
+        "type": "price",
+        "field": "batchInput",
+        "from": 0.375,
+        "to": 0.75
+      },
+      {
+        "id": "google/gemini-3.7-flash",
+        "type": "price",
+        "field": "batchOutput",
+        "from": 1.875,
+        "to": 3.75
+      },
+      {
+        "id": "google/gemini-3.8-flash",
+        "type": "price",
+        "field": "input",
+        "from": 0.75,
+        "to": 1.5
+      },
+      {
+        "id": "google/gemini-3.8-flash",
+        "type": "price",
+        "field": "output",
+        "from": 3.75,
+        "to": 7.5
+      },
+      {
+        "id": "google/gemini-3.8-flash",
+        "type": "price",
+        "field": "cacheRead",
+        "from": 0.075,
+        "to": 0.15
+      },
+      {
+        "id": "google/gemini-3.8-flash",
+        "type": "price",
+        "field": "batchInput",
+        "from": 0.375,
+        "to": 0.75
+      },
+      {
+        "id": "google/gemini-3.8-flash",
+        "type": "price",
+        "field": "batchOutput",
+        "from": 1.875,
+        "to": 3.75
+      },
+      {
+        "id": "google/gemini-flash-latest",
+        "type": "price",
+        "field": "input",
+        "from": 0.75,
+        "to": 1.5
+      },
+      {
+        "id": "google/gemini-flash-latest",
+        "type": "price",
+        "field": "output",
+        "from": 3.75,
+        "to": 7.5
+      },
+      {
+        "id": "google/gemini-flash-latest",
+        "type": "price",
+        "field": "cacheRead",
+        "from": 0.075,
+        "to": 0.15
+      },
+      {
+        "id": "google/gemini-flash-latest",
+        "type": "price",
+        "field": "batchInput",
+        "from": 0.375,
+        "to": 0.75
+      },
+      {
+        "id": "google/gemini-flash-latest",
+        "type": "price",
+        "field": "batchOutput",
+        "from": 1.875,
+        "to": 3.75
+      },
+      {
+        "id": "xai/grok-5-beta",
+        "type": "added"
+      },
+      {
+        "id": "mistral/codestral-latest",
+        "type": "removed"
+      },
+      {
+        "id": "mistral/mistral-code-fim-latest",
+        "type": "removed"
+      },
+      {
+        "id": "mistral/mistral-code-latest",
+        "type": "removed"
+      }
+    ]
+  },
+  {
     "date": "2026-12-22",
     "changes": [
       {
